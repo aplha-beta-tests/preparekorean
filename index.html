@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корей тілі 2-деңгей: 1-7 Тақырыптар (Грамматика & Quizlet)</title>
+    <!-- Tailwind CSS with Class-based Dark Mode -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'Noto Sans KR', 'sans-serif'],
+                        kr: ['Noto Sans KR', 'Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Montserrat & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tone.js for Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        body {
+            font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .kr-text {
+            font-family: 'Noto Sans KR', 'Montserrat', sans-serif;
+        }
+        /* 3D Flip Card Styles for Quizlet mode */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s ease-out forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-indigo-100 selection:text-indigo-700 dark:selection:bg-indigo-900 dark:selection:text-indigo-200">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Logo & Title -->
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-500 flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-md shadow-indigo-200 dark:shadow-none flex-shrink-0">
+                    한2
+                </div>
+                <div class="truncate">
+                    <h1 id="ui-app-title" class="font-bold text-sm sm:text-lg text-slate-900 dark:text-white leading-tight truncate">Корей тілі • 2-деңгей</h1>
+                    <p id="ui-app-subtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">1–7 тақырыптар • Интерактивті тренажер</p>
+                </div>
+            </div>
+
+            <!-- Controls: Language, Theme, Stats, Sound -->
+            <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+                <!-- Language Switcher (KZ / RU / EN) -->
+                <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                    <button onclick="setLanguage('kz')" id="lang-kz" class="px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm">ҚАЗ</button>
+                    <button onclick="setLanguage('ru')" id="lang-ru" class="px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">РУС</button>
+                    <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">ENG</button>
+                </div>
+
+                <!-- Streak & XP -->
+                <div class="hidden md:flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 px-3 py-1.5 rounded-full text-amber-700 dark:text-amber-400 font-semibold text-xs">
+                    <i data-lucide="flame" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+                    <span id="streak-count">0</span> <span id="ui-streak-label">серия</span>
+                </div>
+                <div class="flex items-center gap-1 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 px-2.5 sm:px-3 py-1.5 rounded-full text-indigo-700 dark:text-indigo-300 font-bold text-xs">
+                    <i data-lucide="star" class="w-3.5 h-3.5 text-indigo-500 fill-indigo-500"></i>
+                    <span id="xp-count">0</span> XP
+                </div>
+
+                <!-- Dark / Light Theme Toggle -->
+                <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-amber-400 transition" title="Қараңғы / Жарық режим">
+                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </button>
+
+                <!-- Sound Toggle -->
+                <button id="sound-toggle" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Дыбыс">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- Unit Selector Tabs -->
+        <div class="mb-6">
+            <div class="flex items-center justify-between mb-2">
+                <span id="ui-select-unit" class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Тақырыпты таңдаңыз (1–7)</span>
+                <span id="unit-progress-text" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">0% меңгерілді</span>
+            </div>
+            <div id="unit-tabs" class="flex gap-2.5 overflow-x-auto pb-2 no-scrollbar">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Active Unit Banner -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-xs font-bold mb-2">
+                    <span id="unit-badge">01-сабақ</span>
+                    <span>•</span>
+                    <span id="unit-kr-title" class="kr-text">만남</span>
+                </div>
+                <h2 id="unit-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Кездесу (만남)</h2>
+                <p id="unit-desc" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Таныстыру, қонаққа бару және мүмкін еместікті білдіру.</p>
+            </div>
+
+            <!-- Mode Switcher -->
+            <div class="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl self-start md:self-center w-full md:w-auto">
+                <button onclick="switchMode('grammar')" id="btn-mode-grammar" class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span id="ui-mode-grammar">Грамматика Ойыны</span>
+                </button>
+                <button onclick="switchMode('vocab')" id="btn-mode-vocab" class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                    <span id="ui-mode-vocab">Лексика (Quizlet)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= GRAMMAR SECTION ================= -->
+        <section id="section-grammar" class="space-y-6 animate-pop">
+            <!-- Grammar Selector Pills -->
+            <div class="flex flex-wrap items-center gap-2" id="grammar-pills">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Instant Rule & Formula Card (5 cols) -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span id="ui-rule-badge" class="px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 text-xs font-bold">Ереже & Формула</span>
+                            <button onclick="speakText(currentGrammar.examples[0].kr)" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-900/50 text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition" title="Listen">
+                                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <h3 id="gram-title" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 kr-text mb-2">못 / -지 못하다</h3>
+                        <p id="gram-meaning" class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-4"></p>
+
+                        <!-- Formula Box -->
+                        <div class="bg-gradient-to-br from-slate-50 to-indigo-50/50 dark:from-slate-800/80 dark:to-indigo-950/40 rounded-2xl p-4 border border-indigo-100 dark:border-indigo-900/50 mb-5">
+                            <div id="ui-formula-label" class="text-xs font-bold text-indigo-900/60 dark:text-indigo-300/70 uppercase mb-2">Жалғану тәртібі:</div>
+                            <div id="gram-formula" class="space-y-1.5 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
+                                <!-- Formula items -->
+                            </div>
+                        </div>
+
+                        <!-- Examples -->
+                        <div>
+                            <div id="ui-examples-label" class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-2.5">Оқулықтағы мысалдар:</div>
+                            <div id="gram-examples" class="space-y-2.5">
+                                <!-- Examples list -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400 dark:text-slate-500">
+                        <span id="ui-grammar-tip">Кеңес: Оң жақтағы ойын арқылы бірден бекітіңіз!</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-indigo-400 hidden lg:block"></i>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Grammar Trainer Game (7 cols) -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col transition-colors">
+                    <!-- Game Sub-tabs -->
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-5">
+                        <div class="flex gap-2">
+                            <button onclick="setGrammarGameType('quiz')" id="gtab-quiz" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">
+                                1. Сөйлемді толықтыр
+                            </button>
+                            <button onclick="setGrammarGameType('builder')" id="gtab-builder" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                                2. Сөйлем құрастыр
+                            </button>
+                        </div>
+                        <span id="game-q-counter" class="text-xs font-bold text-slate-400 dark:text-slate-500">1 / 3</span>
+                    </div>
+
+                    <!-- Game Arena -->
+                    <div id="grammar-game-arena" class="flex-1 flex flex-col justify-center">
+                        <!-- Dynamic Question Content -->
+                    </div>
+
+                    <!-- Feedback Banner -->
+                    <div id="game-feedback" class="hidden mt-4 p-4 rounded-2xl text-sm font-medium flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"></div>
+                            <div>
+                                <div id="feedback-title" class="font-bold"></div>
+                                <div id="feedback-desc" class="text-xs opacity-90"></div>
+                            </div>
+                        </div>
+                        <button onclick="nextGrammarQuestion()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition flex items-center gap-1 flex-shrink-0">
+                            <span id="ui-btn-next">Келесі</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VOCABULARY (QUIZLET) SECTION ================= -->
+        <section id="section-vocab" class="hidden space-y-6 animate-pop">
+            <!-- Quizlet Mode Selector -->
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm transition-colors">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setVocabMode('flashcards')" id="vmode-flashcards" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span id="ui-vmode-flash">Карточкалар (Flashcards)</span>
+                    </button>
+                    <button onclick="setVocabMode('match')" id="vmode-match" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        <i data-lucide="grid" class="w-4 h-4"></i>
+                        <span id="ui-vmode-match">Сәйкестендіру (Match)</span>
+                    </button>
+                    <button onclick="setVocabMode('test')" id="vmode-test" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span id="ui-vmode-test">Сөздік Тест</span>
+                    </button>
+                    <button onclick="setVocabMode('list')" id="vmode-list" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        <i data-lucide="list" class="w-4 h-4"></i>
+                        <span id="ui-vmode-list">Барлық сөздер</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span id="ui-learned-label">Жатталған сөздер:</span>
+                    <span id="learned-words-badge" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-bold">0 / 0</span>
+                </div>
+            </div>
+
+            <!-- Vocab Content Container -->
+            <div id="vocab-arena" class="min-h-[380px]">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Toast / Message Box (No alert()) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-semibold">
+            <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+            <span id="toast-msg">+10 XP!</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. UI АУДАРМАЛАРЫ (ҚАЗАҚША / ОРЫСША / АҒЫЛШЫНША)
+        // =========================================================================
+        const uiTranslations = {
+            kz: {
+                appTitle: "Корей тілі • 2-деңгей",
+                appSubtitle: "1–7 тақырыптар • Интерактивті тренажер",
+                streakLabel: "серия",
+                selectUnit: "Тақырыпты таңдаңыз (1–7)",
+                mastered: "меңгерілді",
+                lessonPrefix: "-сабақ",
+                modeGrammar: "Грамматика Ойыны",
+                modeVocab: "Лексика (Quizlet)",
+                ruleBadge: "Ереже & Формула",
+                formulaLabel: "Жалғану тәртібі:",
+                examplesLabel: "Оқулықтағы мысалдар:",
+                grammarTip: "Кеңес: Оң жақтағы ойын арқылы бірден бекітіңіз!",
+                gtabQuiz: "1. Сөйлемді толықтыр",
+                gtabBuilder: "2. Сөйлем құрастыр",
+                questionWord: "Сұрақ",
+                sentenceWord: "Сөйлем",
+                translationHint: "Аудармасы:",
+                buildPrompt: "Мына сөйлемді корейше құрастырыңыз:",
+                buildPlaceholder: "Төмендегі сөздерді ретімен басыңыз...",
+                btnReset: "Қайта бастау",
+                btnCheck: "Тексеру",
+                btnNext: "Келесі",
+                correctTitle: "Дұрыс! Жарайсыз!",
+                wrongTitle: "Қате! Дұрыс жауабы:",
+                builderCorrect: "Керемет! Сөйлем толықтай дұрыс құралды!",
+                builderWrong: "Сөздер реті сәл қате. Қайта тексеріңіз!",
+                correctVariant: "Дұрыс нұсқа:",
+                vmodeFlash: "Карточкалар (Flashcards)",
+                vmodeMatch: "Сәйкестендіру (Match)",
+                vmodeTest: "Сөздік Тест",
+                vmodeList: "Барлық сөздер",
+                learnedLabel: "Жатталған сөздер:",
+                cardLabel: "Карточка",
+                flipHint: "Аудару үшін карточканы басыңыз • Сөздер араласқан",
+                reshuffleBtn: "Қайта араластыру",
+                koFront: "한국어 (Корейше)",
+                transBack: "Қазақша аудармасы",
+                btnPrev: "Алдыңғы",
+                btnLearned: "Жатталды",
+                btnMarkLearned: "Жаттадым деп белгілеу",
+                matchPrompt: "Корейше сөзді аудармасымен жұптастырыңыз:",
+                matchRefresh: "Жаңарту",
+                matchWinTitle: "Тамаша! Барлығы сәйкестендірілді!",
+                matchWinDesc: "Сіз бұл тақырыптың сөздерін өте жылдам таптыңыз.",
+                matchPlayAgain: "Жаңа сөздермен ойнау",
+                matchMismatch: "Сәйкес келмеді! Қайта байқап көріңіз.",
+                testTitle: "Сөздік тест (аралас)",
+                listenBtn: "Тыңдау",
+                soundOn: "Дыбыс қосылды",
+                soundOff: "Дыбыс өшірілді",
+                darkModeOn: "Қараңғы режим қосылды",
+                lightModeOn: "Жарық режим қосылды"
+            },
+            ru: {
+                appTitle: "Корейский язык • 2 уровень",
+                appSubtitle: "Уроки 1–7 • Интерактивный тренажер",
+                streakLabel: "серия",
+                selectUnit: "Выберите урок (1–7)",
+                mastered: "изучено",
+                lessonPrefix: "-урок",
+                modeGrammar: "Игра: Грамматика",
+                modeVocab: "Лексика (Quizlet)",
+                ruleBadge: "Правило & Формула",
+                formulaLabel: "Правило присоединения:",
+                examplesLabel: "Примеры из учебника:",
+                grammarTip: "Совет: Закрепите правило в игре справа!",
+                gtabQuiz: "1. Дополни предложение",
+                gtabBuilder: "2. Составь предложение",
+                questionWord: "Вопрос",
+                sentenceWord: "Фраза",
+                translationHint: "Перевод:",
+                buildPrompt: "Составьте это предложение на корейском:",
+                buildPlaceholder: "Нажимайте на слова ниже по порядку...",
+                btnReset: "Сбросить",
+                btnCheck: "Проверить",
+                btnNext: "Далее",
+                correctTitle: "Правильно! Молодец!",
+                wrongTitle: "Ошибка! Правильный ответ:",
+                builderCorrect: "Отлично! Предложение составлено верно!",
+                builderWrong: "Порядок слов неверный. Попробуйте ещё раз!",
+                correctVariant: "Правильный вариант:",
+                vmodeFlash: "Карточки (Flashcards)",
+                vmodeMatch: "Подбор (Match)",
+                vmodeTest: "Тест по словам",
+                vmodeList: "Все слова",
+                learnedLabel: "Выучено слов:",
+                cardLabel: "Карточка",
+                flipHint: "Нажмите, чтобы перевернуть • Слова перемешаны",
+                reshuffleBtn: "Перемешать",
+                koFront: "한국어 (Корейский)",
+                transBack: "Перевод на русский",
+                btnPrev: "Назад",
+                btnLearned: "Выучено",
+                btnMarkLearned: "Отметить выученным",
+                matchPrompt: "Соедините корейское слово с его переводом:",
+                matchRefresh: "Обновить",
+                matchWinTitle: "Отлично! Все пары найдены!",
+                matchWinDesc: "Вы очень быстро сопоставили слова этого урока.",
+                matchPlayAgain: "Играть с новыми словами",
+                matchMismatch: "Не совпало! Попробуйте ещё раз.",
+                testTitle: "Тест по лексике (вперемешку)",
+                listenBtn: "Слушать",
+                soundOn: "Звук включен",
+                soundOff: "Звук выключен",
+                darkModeOn: "Тёмная тема включена",
+                lightModeOn: "Светлая тема включена"
+            },
+            en: {
+                appTitle: "Korean Language • Level 2",
+                appSubtitle: "Units 1–7 • Interactive Trainer",
+                streakLabel: "streak",
+                selectUnit: "Select a Unit (1–7)",
+                mastered: "mastered",
+                lessonPrefix: "Unit ",
+                modeGrammar: "Grammar Game",
+                modeVocab: "Vocabulary (Quizlet)",
+                ruleBadge: "Rule & Formula",
+                formulaLabel: "Conjugation Rules:",
+                examplesLabel: "Textbook Examples:",
+                grammarTip: "Tip: Practice immediately with the game on the right!",
+                gtabQuiz: "1. Fill in the Blank",
+                gtabBuilder: "2. Sentence Builder",
+                questionWord: "Question",
+                sentenceWord: "Sentence",
+                translationHint: "Translation:",
+                buildPrompt: "Build this sentence in Korean:",
+                buildPlaceholder: "Tap the words below in order...",
+                btnReset: "Reset",
+                btnCheck: "Check",
+                btnNext: "Next",
+                correctTitle: "Correct! Great job!",
+                wrongTitle: "Wrong! Correct answer:",
+                builderCorrect: "Awesome! Sentence built perfectly!",
+                builderWrong: "Word order is slightly off. Try again!",
+                correctVariant: "Correct sentence:",
+                vmodeFlash: "Flashcards",
+                vmodeMatch: "Match Game",
+                vmodeTest: "Vocab Test",
+                vmodeList: "Word List",
+                learnedLabel: "Learned words:",
+                cardLabel: "Card",
+                flipHint: "Click card to flip • Shuffled order",
+                reshuffleBtn: "Reshuffle",
+                koFront: "한국어 (Korean)",
+                transBack: "English Translation",
+                btnPrev: "Prev",
+                btnLearned: "Learned",
+                btnMarkLearned: "Mark as Learned",
+                matchPrompt: "Match the Korean word with its translation:",
+                matchRefresh: "Refresh",
+                matchWinTitle: "Awesome! All pairs matched!",
+                matchWinDesc: "You matched all vocabulary words in record time.",
+                matchPlayAgain: "Play with new words",
+                matchMismatch: "Not a match! Try again.",
+                testTitle: "Vocabulary Test (Shuffled)",
+                listenBtn: "Listen",
+                soundOn: "Sound enabled",
+                soundOff: "Sound muted",
+                darkModeOn: "Dark mode enabled",
+                lightModeOn: "Light mode enabled"
+            }
+        };
+
+        // =========================================================================
+        // 2. ОҚУЛЫҚ ДЕРЕКТЕРІ (1–7 ТАҚЫРЫПТАР: ҚАЗАҚША, ОРЫСША, АҒЫЛШЫНША)
+        // =========================================================================
+        const courseData = [
+            {
+                id: 1,
+                krTitle: "만남",
+                title: { kz: "Кездесу (만남)", ru: "Встреча (만남)", en: "Meeting (만남)" },
+                desc: {
+                    kz: "Таныстыру, қонаққа бару, іс-әрекетті істей алмау және ойды жалғастыру.",
+                    ru: "Знакомство, визит в гости, невозможность действия и контраст/введение.",
+                    en: "Introductions, visiting, inability to do an action, and background context."
+                },
+                grammars: [
+                    {
+                        id: "g1_1",
+                        title: "못 / -지 못하다",
+                        meaning: {
+                            kz: "Іс-әрекетті істей алмау (себебі бар немесе қабілеті жетпеу)",
+                            ru: "Невозможность совершить действие (из-за причины или отсутствия навыка)",
+                            en: "Inability to do something (due to a reason or lack of ability)"
+                        },
+                        formulas: {
+                            kz: [
+                                "• <b>못 + Етістік</b>: 저는 피아노를 <b>못 쳐요</b> (Мен пианино ойнай алмаймын).",
+                                "• <b>Зат есім + 못 + 하다</b>: 숙제를 <b>못 했어요</b> (Үй жұмысын істей алмадым).",
+                                "• <b>Етістік түбірі + -지 못하다</b>: 술을 <b>마시지 못합니다</b> (Ішімдік іше алмаймын)."
+                            ],
+                            ru: [
+                                "• <b>못 + Глагол</b>: 저는 피아노를 <b>못 쳐요</b> (Я не умею играть на пианино).",
+                                "• <b>Сущ. + 못 + 하다</b>: 숙제를 <b>못 했어요</b> (Не смог сделать домашнее задание).",
+                                "• <b>Основа глагола + -지 못하다</b>: 술을 <b>마시지 못합니다</b> (Не могу пить алкоголь)."
+                            ],
+                            en: [
+                                "• <b>못 + Verb</b>: 저는 피아노를 <b>못 쳐요</b> (I cannot play the piano).",
+                                "• <b>Noun + 못 + 하다</b>: 숙제를 <b>못 했어요</b> (I couldn't do my homework).",
+                                "• <b>Verb stem + -지 못하다</b>: 술을 <b>마시지 못합니다</b> (I cannot drink alcohol)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "아파서 학교에 못 갔어요.", kz: "Ауырып қалғандықтан мектепке бара алмадым.", ru: "Я заболел, поэтому не смог пойти в школу.", en: "I couldn't go to school because I was sick." },
+                            { kr: "피곤해서 어제 숙제를 못 했어요.", kz: "Шаршағандықтан кеше үй жұмысын істей алмадым.", ru: "Вчера я устал и не смог сделать домашнее задание.", en: "I couldn't do homework yesterday because I was tired." },
+                            { kr: "저는 한국 음식을 만들지 못해요.", kz: "Мен корей тағамын жасай алмаймын.", ru: "Я не умею готовить корейскую еду.", en: "I cannot cook Korean food." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "미안하지만 바빠서 오늘은 ( ___ ).",
+                                hint: { kz: "Кешіріңіз, қолым бос болмағандықтан бүгін кездесе алмаймын.", ru: "Извините, я занят, поэтому сегодня не смогу встретиться.", en: "Sorry, I'm busy so I can't meet today." },
+                                options: ["못 만나요", "안 만나요", "만나지 않아요", "만날 수 있어요"],
+                                answer: "못 만나요",
+                                explanation: { kz: "Уақыт болмау себебінен істей алмау үшін '못 + етістік' қолданылады.", ru: "Для невозможности из-за нехватки времени используется '못 + глагол'.", en: "'못 + verb' expresses inability due to lack of time." }
+                            },
+                            {
+                                q: "일이 많아서 일찍 퇴근하( ___ ).",
+                                hint: { kz: "Жұмыс көп болғандықтан жұмыстан ерте шыға алмадым.", ru: "Было много работы, поэтому не смог уйти пораньше.", en: "There was a lot of work, so I couldn't leave work early." },
+                                options: ["지 못했어요", "지 않았어요", "못 했어요", "면 안 돼요"],
+                                answer: "지 못했어요",
+                                explanation: { kz: "Етістік түбіріне -지 못하다 жалғанып, өткен шақта -지 못했어요 болады.", ru: "К основе глагола присоединяется -지 못하다 (в прош. вр. -지 못했어요).", en: "-지 못하다 attaches to the verb stem (past tense: -지 못했어요)." }
+                            },
+                            {
+                                q: "어제 감기에 걸려서 운동을 ( ___ ).",
+                                hint: { kz: "Кеше тұмауратып қалғандықтан спортпен айналыса алмадым.", ru: "Вчера простудился, поэтому не смог позаниматься спортом.", en: "I caught a cold yesterday, so I couldn't exercise." },
+                                options: ["못 했어요", "안 했어요", "하지 않아요", "해도 돼요"],
+                                answer: "못 했어요",
+                                explanation: { kz: "'운동하다' етістігінде '못' сөзі '운동' пен '하다' ортасына қойылады.", ru: "В глаголах с 하다 слово '못' ставится перед 하다: 운동을 못 했어요.", en: "In 하다 verbs, '못' goes right before 하다: 운동을 못 했어요." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Мен пианино ойнай алмаймын.", ru: "Я не умею играть на пианино.", en: "I cannot play the piano.", words: ["저는", "피아노를", "못", "쳐요."] },
+                            { kz: "Уәдені орындай алмағаным үшін кешірім сұраймын.", ru: "Извините, что не смог сдержать обещание.", en: "I am sorry I couldn't keep the promise.", words: ["약속을", "지키지", "못해서", "미안해요."] }
+                        ]
+                    },
+                    {
+                        id: "g1_2",
+                        title: "-(으)ㄴ/는데",
+                        meaning: {
+                            kz: "1) Қарсы қою («бірақ», «ал»); 2) Келесі сөйлемге кіріспе (жағдайды баяндау)",
+                            ru: "1) Противопоставление («а», «но»); 2) Введение в ситуацию перед просьбой/вопросом",
+                            en: "1) Contrast ('but', 'whereas'); 2) Providing background context"
+                        },
+                        formulas: {
+                            kz: [
+                                "• <b>Сын есім</b>: дауысты дыбыс/ㄹ → <b>-ㄴ데</b> (크다 → 큰데), дауыссыз → <b>-은데</b> (작다 → 작은데).",
+                                "• <b>Етістік / 있다 / 없다</b>: түбір + <b>-는데</b> (오다 → 오는데, 있는데).",
+                                "• <b>Зат есім</b>: <b>-인데</b> (학생인데). <b>Өткен шақ</b>: <b>-았/었는데</b>."
+                            ],
+                            ru: [
+                                "• <b>Прилагательное</b>: гласная/ㄹ → <b>-ㄴ데</b> (큰데), согласная → <b>-은데</b> (작은데).",
+                                "• <b>Глагол / 있다 / 없다</b>: основа + <b>-는데</b> (오는데, 있는데).",
+                                "• <b>Существительное</b>: <b>-인데</b> (학생인데). <b>Прош. время</b>: <b>-았/었는데</b>."
+                            ],
+                            en: [
+                                "• <b>Adjective</b>: vowel/ㄹ → <b>-ㄴ데</b> (큰데), consonant → <b>-은데</b> (작은데).",
+                                "• <b>Verb / 있다 / 없다</b>: stem + <b>-는데</b> (오는데, 있는데).",
+                                "• <b>Noun</b>: <b>-인데</b> (학생인데). <b>Past tense</b>: <b>-았/었는데</b>."
+                            ]
+                        },
+                        examples: [
+                            { kr: "형은 키가 큰데 저는 키가 작아요.", kz: "Ағамның бойы ұзын, ал менің бойым қысқа.", ru: "Старший брат высокий, а я невысокого роста.", en: "My older brother is tall, whereas I am short." },
+                            { kr: "밖에 비가 오는데 우산이 있어요?", kz: "Далада жаңбыр жауып тұр, қолшатырыңыз бар ма?", ru: "На улице идёт дождь, у вас есть зонт?", en: "It's raining outside; do you have an umbrella?" },
+                            { kr: "내일이 유나 씨 생일인데 무엇을 선물할까요?", kz: "Ертең Юнаның туған күні еді, не сыйласақ екен?", ru: "Завтра день рождения Юны, что бы ей подарить?", en: "Tomorrow is Yuna's birthday, what should we gift her?" }
+                        ],
+                        quizzes: [
+                            {
+                                q: "여름에는 아주 더( ___ ) 겨울에는 아주 추워요.",
+                                hint: { kz: "Жазда өте ыстық, ал қыста өте суық. (덥다)", ru: "Летом очень жарко, а зимой очень холодно. (덥다)", en: "It's very hot in summer, whereas it's very cold in winter. (덥다)" },
+                                options: ["운데", "은데", "는데", "인데"],
+                                answer: "운데",
+                                explanation: { kz: "덥다 сын есіміндегі 'ㅂ' дауыссызы '우'-ға айналып, -ㄴ데 жалғанады: 더운데.", ru: "В 덥다 буква 'ㅂ' меняется на '우' + -ㄴ데 → 더운데.", en: "In 덥다, 'ㅂ' changes to '우' + -ㄴ데 → 더운데." }
+                            },
+                            {
+                                q: "영화표가 2장 있( ___ ) 같이 영화를 볼까요?",
+                                hint: { kz: "2 кино билеті бар еді, бірге кино көрейік пе?", ru: "Есть 2 билета в кино, посмотрим фильм вместе?", en: "I have 2 movie tickets, shall we watch a movie together?" },
+                                options: ["는데", "은데", "ㄴ데", "인데"],
+                                answer: "는데",
+                                explanation: { kz: "있다 және 없다 сөздеріне әрқашан -는데 жалғанады.", ru: "К 있다 и 없다 всегда присоединяется -는데.", en: "있다 and 없다 always take -는데." }
+                            },
+                            {
+                                q: "그 사람은 한국 사람( ___ ) 한국말을 잘 못해요.",
+                                hint: { kz: "Ол адам кәріс болса да, корейше жақсы сөйлей алмайды.", ru: "Он кореец, но плохо говорит по-корейски.", en: "He is Korean, yet he can't speak Korean well." },
+                                options: ["인데", "은데", "는데", "ㄴ데"],
+                                answer: "인데",
+                                explanation: { kz: "Зат есімдерге (한국 사람) -인데 формасы жалғанады.", ru: "К существительным присоединяется -인데.", en: "Nouns take -인데." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Далада жаңбыр жауып тұр, қолшатырыңыз бар ма?", ru: "На улице идёт дождь, у вас есть зонт?", en: "It's raining outside; do you have an umbrella?", words: ["밖에", "비가", "오는데", "우산이", "있어요?"] },
+                            { kz: "Бұл үй жақсы, бірақ қымбат.", ru: "Этот дом хороший, но дорогой.", en: "This house is nice, but expensive.", words: ["이", "집은", "좋은데", "비싸요."] }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { kr: "선배 / 후배", kz: "Жоғары курс / Төменгі курс", ru: "Старший коллега (сонбэ) / Младший коллега (хубэ)", en: "Senior / Junior (school or work)" },
+                    { kr: "신입생", kz: "Бірінші курс студенті", ru: "Первокурсник", en: "Freshman / New student" },
+                    { kr: "신입 사원", kz: "Жаңа қызметкер", ru: "Новый сотрудник", en: "New employee" },
+                    { kr: "동기 / 동료", kz: "Курстас / Әріптес", ru: "Однокурсник / Коллега", en: "Alumni of same year / Colleague" },
+                    { kr: "신입생 환영회", kz: "Бірінші курс студенттерін қарсы алу кеші", ru: "Вечеринка в честь первокурсников", en: "Freshman welcome party" },
+                    { kr: "회식", kz: "Ұжымдық отырыс (корпоратив)", ru: "Корпоративный ужин", en: "Company dinner" },
+                    { kr: "소개하다 / 소개를 받다", kz: "Таныстыру / Танысу", ru: "Представлять / Быть представленным", en: "To introduce / To be introduced" },
+                    { kr: "인사하다 / 인사를 받다", kz: "Амандасу / Сәлем қабылдау", ru: "Здороваться / Принимать приветствие", en: "To greet / To receive a greeting" },
+                    { kr: "실례하겠습니다", kz: "Кешіріңіз / Рұқсат етіңіз", ru: "Извините за беспокойство (при входе)", en: "Excuse me (entering)" },
+                    { kr: "잘 먹겠습니다", kz: "Ас болсын (тамақ алдында)", ru: "Приятного аппетита (перед едой)", en: "Thank you for the meal (before eating)" },
+                    { kr: "잘 먹었습니다", kz: "Тамақ дәмді болды (тамақтан кейін)", ru: "Спасибо, было вкусно (после еды)", en: "Thank you for the meal (after eating)" },
+                    { kr: "처음 뵙겠습니다", kz: "Алғаш көріп тұрмын (Танысқаныма қуаныштымын)", ru: "Приятно познакомиться (впервые)", en: "Nice to meet you (for the first time)" },
+                    { kr: "연락처 좀 가르쳐 주세요", kz: "Байланыс нөміріңізді айтып жіберіңізші", ru: "Подскажите, пожалуйста, ваши контакты", en: "Please give me your contact info" },
+                    { kr: "명함", kz: "Визитка", ru: "Визитная карточка", en: "Business card" },
+                    { kr: "악수", kz: "Қол алысу", ru: "Рукопожатие", en: "Handshake" }
+                ]
+            },
+            {
+                id: 2,
+                krTitle: "약속",
+                title: { kz: "Кездесуге уәделесу (약속)", ru: "Договорённость о встрече (약속)", en: "Making Appointments (약속)" },
+                desc: {
+                    kz: "Рұқсат сұрау, тыйым салу және '으' әрпі түсіп қалатын бұрыс етістіктер.",
+                    ru: "Запрос разрешения, запрет и неправильные глаголы на '으'.",
+                    en: "Asking for permission, prohibition, and '으' irregular verbs."
+                },
+                grammars: [
+                    {
+                        id: "g2_1",
+                        title: "-아/어도 되다",
+                        meaning: {
+                            kz: "Рұқсат сұрау немесе келісім беру («...бола ма?», «...болады»)",
+                            ru: "Запрос разрешения или согласие («можно...», «разрешается...»)",
+                            en: "Asking or granting permission ('May I...', 'It is okay to...')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Түбірдің соңғы дауыстысы <b>ㅏ, ㅗ</b> → <b>-아도 되다</b> (가다 → 가도 돼요).",
+                                "• Басқа дауыстылар → <b>-어도 되다</b> (먹다 → 먹어도 돼요).",
+                                "• <b>하다</b> етістіктері → <b>-해도 되다</b> (이야기하다 → 이야기해도 돼요)."
+                            ],
+                            ru: [
+                                "• Последняя гласная <b>ㅏ, ㅗ</b> → <b>-아도 되다</b> (가다 → 가도 돼요).",
+                                "• Остальные гласные → <b>-어도 되다</b> (먹다 → 먹어도 돼요).",
+                                "• Глаголы на <b>하다</b> → <b>-해도 되다</b> (이야기해도 돼요)."
+                            ],
+                            en: [
+                                "• Last vowel <b>ㅏ, ㅗ</b> → <b>-아도 되다</b> (가다 → 가도 돼요).",
+                                "• Other vowels → <b>-어도 되다</b> (먹다 → 먹어도 돼요).",
+                                "• <b>하다</b> verbs → <b>-해도 되다</b> (이야기해도 돼요)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "지금 집에 가도 돼요.", kz: "Қазір үйге қайтуға болады.", ru: "Сейчас можно идти домой.", en: "You may go home now." },
+                            { kr: "여기에서 사진을 찍어도 돼요?", kz: "Бұл жерде суретке түсуге бола ма?", ru: "Здесь можно фотографировать?", en: "May I take pictures here?" },
+                            { kr: "영어로 이야기해도 돼요.", kz: "Ағылшынша сөйлесуге болады.", ru: "Можно разговаривать на английском.", en: "You can speak in English." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "교실에서 음식을 먹( ___ )?",
+                                hint: { kz: "Сыныпта тамақ жеуге бола ма?", ru: "В классе можно есть?", en: "May I eat food in the classroom?" },
+                                options: ["어도 돼요", "아도 돼요", "으면 안 돼요", "해도 돼요"],
+                                answer: "어도 돼요",
+                                explanation: { kz: "'먹다' түбірінде 'ㅓ' дауыстысы тұрғандықтан -어도 돼요 жалғанады.", ru: "В основе '먹다' гласная 'ㅓ', поэтому -어도 돼요.", en: "'먹다' has vowel 'ㅓ', so it takes -어도 돼요." }
+                            },
+                            {
+                                q: "공부할 때 음악을 들( ___ )?",
+                                hint: { kz: "Сабақ оқығанда музыка тыңдауға бола ма? (듣다)", ru: "Можно слушать музыку во время учёбы? (듣다)", en: "May I listen to music while studying? (듣다)" },
+                                options: ["어도 돼요", "아도 돼요", "듣어도 돼요", "해도 돼요"],
+                                answer: "어도 돼요",
+                                explanation: { kz: "'듣다' етістігі дауысты дыбыс алдында '들-' болып өзгереді: 들어도 돼요.", ru: "'듣다' перед гласной меняется на '들-': 들어도 돼요.", en: "'듣다' changes to '들-' before a vowel: 들어도 돼요." }
+                            },
+                            {
+                                q: "이 컴퓨터를 사용( ___ )?",
+                                hint: { kz: "Мына компьютерді қолдануға бола ма?", ru: "Можно воспользоваться этим компьютером?", en: "May I use this computer?" },
+                                options: ["해도 돼요", "하도 돼요", "아도 돼요", "어도 돼요"],
+                                answer: "해도 돼요",
+                                explanation: { kz: "하다-ға аяқталатын етістіктерге -해도 돼요 жалғанады.", ru: "Глаголы на 하다 принимают -해도 돼요.", en: "하다 verbs take -해도 돼요." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Қазір үйге баруға болады.", ru: "Сейчас можно идти домой.", en: "You may go home now.", words: ["지금", "집에", "가도", "돼요."] },
+                            { kz: "Үзіліс кезінде сөйлесуге болады.", ru: "Во время перемены можно разговаривать.", en: "You can talk during break time.", words: ["쉬는", "시간에는", "이야기해도", "돼요."] }
+                        ]
+                    },
+                    {
+                        id: "g2_2",
+                        title: "-(으)면 안 되다",
+                        meaning: {
+                            kz: "Тыйым салу немесе бас тарту («...болмайды»)",
+                            ru: "Запрет или отказ («нельзя...», «запрещается...»)",
+                            en: "Prohibition ('Must not...', 'Not allowed to...')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Түбір дауыссызға аяқталса → <b>-으면 안 되다</b> (먹다 → 먹으면 안 돼요).",
+                                "• Түбір дауыстыға немесе <b>ㄹ</b>-ға аяқталса → <b>-면 안 되다</b> (자다 → 자면 안 돼요)."
+                            ],
+                            ru: [
+                                "• Основа на согласную → <b>-으면 안 되다</b> (먹다 → 먹으면 안 돼요).",
+                                "• Основа на гласную или <b>ㄹ</b> → <b>-면 안 되다</b> (자다 → 자면 안 돼요)."
+                            ],
+                            en: [
+                                "• Consonant ending → <b>-으면 안 되다</b> (먹다 → 먹으면 안 돼요).",
+                                "• Vowel or <b>ㄹ</b> ending → <b>-면 안 되다</b> (자다 → 자면 안 돼요)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "수업 시간에 노래를 부르면 안 돼요.", kz: "Сабақ уақытында ән айтуға болмайды.", ru: "На уроке нельзя петь песни.", en: "You must not sing during class." },
+                            { kr: "미술관에서 사진을 찍으면 안 돼요.", kz: "Көркемсурет галереясында суретке түсуге болмайды.", ru: "В художественной галерее нельзя фотографировать.", en: "You must not take photos in the art gallery." },
+                            { kr: "밤에 늦게 들어오면 안 됩니다.", kz: "Түнде кеш кіруге болмайды.", ru: "Нельзя возвращаться поздно ночью.", en: "You must not come in late at night." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "도서관에서 크게 이야기하( ___ ).",
+                                hint: { kz: "Кітапханада қатты сөйлеуге болмайды.", ru: "В библиотеке нельзя громко разговаривать.", en: "You must not talk loudly in the library." },
+                                options: ["면 안 돼요", "으면 안 돼요", "아도 돼요", "어도 돼요"],
+                                answer: "면 안 돼요",
+                                explanation: { kz: "하다 түбірі дауысты дыбысқа аяқталғандықтан -면 안 돼요 жалғанады.", ru: "Основа 하다 оканчивается на гласную → -면 안 돼요.", en: "하다 ends in a vowel → -면 안 돼요." }
+                            },
+                            {
+                                q: "시험 시간에 사전을 보( ___ ).",
+                                hint: { kz: "Емтихан кезінде сөздікке қарауға болмайды.", ru: "Во время экзамена нельзя смотреть в словарь.", en: "You must not look at a dictionary during the exam." },
+                                options: ["면 안 돼요", "으면 안 돼요", "아도 돼요", "보면 돼요"],
+                                answer: "면 안 돼요",
+                                explanation: { kz: "'보다' дауысты дыбысқа аяқталады → 보면 안 돼요.", ru: "'보다' оканчивается на гласную → 보면 안 돼요.", en: "'보다' ends in a vowel → 보면 안 돼요." }
+                            },
+                            {
+                                q: "교실에 쓰레기를 버리( ___ ).",
+                                hint: { kz: "Сыныпқа қоқыс тастауға болмайды.", ru: "В классе нельзя бросать мусор.", en: "You must not throw trash in the classroom." },
+                                options: ["면 안 됩니다", "으면 안 됩니다", "어도 됩니다", "아도 됩니다"],
+                                answer: "면 안 됩니다",
+                                explanation: { kz: "'버리다' түбірі '이' дауыстысына аяқталады → 버리면 안 됩니다.", ru: "Основа '버리다' оканчивается на гласную → 버리면 안 됩니다.", en: "'버리다' ends in a vowel → 버리면 안 됩니다." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Сабақ уақытында телефон қолдануға болмайды.", ru: "Во время урока нельзя пользоваться телефоном.", en: "You must not use a phone during class.", words: ["수업", "시간에는", "휴대전화를", "사용하면", "안 돼요."] },
+                            { kz: "Қолмен ұстауға болмайды.", ru: "Нельзя трогать руками.", en: "You must not touch with hands.", words: ["손으로", "만지면", "안 됩니다."] }
+                        ]
+                    },
+                    {
+                        id: "g2_3",
+                        title: "'으' бұрыс етістіктері ('으' 불규칙)",
+                        meaning: {
+                            kz: "Түбірі '으'-ге аяқталатын сөздерге -아/어 жалғанғанда '으' түсіп қалады",
+                            ru: "При присоединении -아/어 к основе на '으', буква '으' выпадает",
+                            en: "When -아/어 attaches to stems ending in '으', '으' is dropped"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Алдыңғы буында <b>ㅏ, ㅗ</b> болса → <b>-아</b> (바쁘다 → 바빠요, 나쁘다 → 나빠요).",
+                                "• Басқа дауысты болса немесе 1 буынды болса → <b>-어</b> (쓰다 → 써요, 슬프다 → 슬퍼요)."
+                            ],
+                            ru: [
+                                "• В предыдущем слоге <b>ㅏ, ㅗ</b> → <b>-아</b> (바쁘다 → 바빠요).",
+                                "• Другая гласная или 1 слог → <b>-어</b> (쓰다 → 써요, 슬프다 → 슬퍼요)."
+                            ],
+                            en: [
+                                "• Preceding syllable has <b>ㅏ, ㅗ</b> → <b>-아</b> (바쁘다 → 바빠요).",
+                                "• Other vowel or 1-syllable stem → <b>-어</b> (쓰다 → 써요, 슬프다 → 슬퍼요)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "종이에 이름을 써요.", kz: "Қағазға атын жазады.", ru: "Пишет имя на бумаге.", en: "Writes the name on paper." },
+                            { kr: "대학 입학 소식을 듣고 너무 기뻤어요.", kz: "Университетке түскен хабарды естіп қатты қуандым.", ru: "Услышав новость о поступлении, я очень обрадовался.", en: "I was so happy to hear the university admission news." },
+                            { kr: "휴대전화를 끄겠습니다.", kz: "Ұялы телефонды өшіремін.", ru: "Я выключу мобильный телефон.", en: "I will turn off my mobile phone." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "요즘 회사 일이 많아서 아주 ( ___ ).",
+                                hint: { kz: "Қазір жұмыс көп болғандықтан қолым өте бос емес. (바쁘다)", ru: "Сейчас много работы, поэтому я очень занят. (바쁘다)", en: "I'm very busy lately because of work. (바쁘다)" },
+                                options: ["바빠요", "바뻐요", "바쁘어요", "바쁘아요"],
+                                answer: "바빠요",
+                                explanation: { kz: "'바쁘다' сөзінде '으' түсіп, алдыңғы буында 'ㅏ' болғандықтан -아요 жалғанады: 바빠요.", ru: "В '바쁘다' выпадает '으', в первом слоге 'ㅏ' → 바빠요.", en: "In '바쁘다', '으' drops and 'ㅏ' triggers -아요 → 바빠요." }
+                            },
+                            {
+                                q: "어제 슬픈 영화를 보고 많이 ( ___ ).",
+                                hint: { kz: "Кеше мұңды кино көріп қатты мұңайдым. (슬프다)", ru: "Вчера посмотрел грустный фильм и сильно загрустил. (슬프다)", en: "I watched a sad movie yesterday and felt very sad. (슬프다)" },
+                                options: ["슬펐어요", "슬팠어요", "슬프었어요", "슬퍼요"],
+                                answer: "슬펐어요",
+                                explanation: { kz: "'슬프다' сөзінде '으' түсіп, 'ㅓ' жалғанады, өткен шақта: 슬펐어요.", ru: "В '슬프다' выпадает '으' + -었어요 → 슬펐어요.", en: "In '슬프다', '으' drops + -었어요 → 슬펐어요." }
+                            },
+                            {
+                                q: "나기마 씨는 얼굴이 정말 ( ___ ).",
+                                hint: { kz: "Нағиманың түрі шынымен әдемі. (예쁘다)", ru: "Нагима действительно очень красивая. (예쁘다)", en: "Nagima is really pretty. (예쁘다)" },
+                                options: ["예뻐요", "예빠요", "예쁘어요", "예뻤어요"],
+                                answer: "예뻐요",
+                                explanation: { kz: "'예쁘다' сөзінде '으' түсіп, -어요 жалғанады: 예뻐요.", ru: "В '예쁘다' выпадает '으' + -어요 → 예뻐요.", en: "In '예쁘다', '으' drops + -어요 → 예뻐요." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Қағазға атыңызды жазыңыз.", ru: "Напишите имя на бумаге.", en: "Please write your name on the paper.", words: ["종이에", "이름을", "쓰세요."] },
+                            { kz: "Ұялы телефонды өшіріңіз.", ru: "Выключите мобильный телефон.", en: "Please turn off your mobile phone.", words: ["휴대전화를", "끄세요."] }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { kr: "약속하다", kz: "Уәделесу / Кездесу белгілеу", ru: "Обещать / Договориться о встрече", en: "To promise / Make an appointment" },
+                    { kr: "약속을 정하다", kz: "Кездесу уақытын/орнын белгілеу", ru: "Назначить время/место встречи", en: "To set an appointment" },
+                    { kr: "약속을 지키다", kz: "Уәдеде тұру", ru: "Сдержать обещание / Прийти вовремя", en: "To keep a promise" },
+                    { kr: "약속을 어기다", kz: "Уәдені бұзу", ru: "Нарушить обещание", en: "To break a promise" },
+                    { kr: "약속을 취소하다", kz: "Кездесуден бас тарту", ru: "Отменить встречу", en: "To cancel an appointment" },
+                    { kr: "약속을 변경하다", kz: "Кездесуді өзгерту", ru: "Перенести/изменить встречу", en: "To change an appointment" },
+                    { kr: "헤어지다", kz: "Қоштасу / Айырылысу", ru: "Расставаться / Прощаться", en: "To part / Say goodbye" },
+                    { kr: "연락하다", kz: "Хабарласу", ru: "Связаться / Позвонить", en: "To contact" },
+                    { kr: "기다리다", kz: "Күту", ru: "Ждать", en: "To wait" },
+                    { kr: "박물관", kz: "Мұражай", ru: "Музей", en: "Museum" },
+                    { kr: "미술관", kz: "Көркемсурет галереясы", ru: "Художественная галерея", en: "Art gallery" },
+                    { kr: "극장", kz: "Кинотеатр / Театр", ru: "Кинотеатр / Театр", en: "Theater / Cinema" },
+                    { kr: "서점", kz: "Кітап дүкені", ru: "Книжный магазин", en: "Bookstore" },
+                    { kr: "공항", kz: "Әуежай", ru: "Аэропорт", en: "Airport" },
+                    { kr: "놀이 공원", kz: "Ойын-сауық саябағы", ru: "Парк развлечений", en: "Amusement park" }
+                ]
+            },
+            {
+                id: 3,
+                krTitle: "교환 및 환불",
+                title: { kz: "Айырбастау және ақшаны қайтару", ru: "Обмен и возврат товара", en: "Exchange & Refund (교환 및 환불)" },
+                desc: {
+                    kz: "Заттарды салыстыру, өткен шақтық анықтауыш және болжам жасау.",
+                    ru: "Сравнение предметов, причастие прошедшего времени и предположение.",
+                    en: "Comparing things, past tense modifiers, and making guesses."
+                },
+                grammars: [
+                    {
+                        id: "g3_1",
+                        title: "보다",
+                        meaning: {
+                            kz: "Салыстыру шылауы («...қарағанда»)",
+                            ru: "Сравнительная частица («чем...», «по сравнению с...»)",
+                            en: "Comparative particle ('than', 'compared to')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• <b>Зат есім 1 + 이/가 + Зат есім 2 + 보다 + Сын есім/Етістік</b>",
+                                "• 비행기가 기차<b>보다</b> 빨라요 (Ұшақ пойызға қарағанда жылдам)."
+                            ],
+                            ru: [
+                                "• <b>Сущ. 1 + 이/가 + Сущ. 2 + 보다 + Прил./Глагол</b>",
+                                "• 비행기가 기차<b>보다</b> 빨라요 (Самолёт быстрее поезда)."
+                            ],
+                            en: [
+                                "• <b>Noun 1 + 이/가 + Noun 2 + 보다 + Adj./Verb</b>",
+                                "• 비행기가 기차<b>보다</b> 빨라요 (An airplane is faster than a train)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "비행기가 기차보다 빨라요.", kz: "Ұшақ пойызға қарағанда жылдам.", ru: "Самолёт быстрее поезда.", en: "An airplane is faster than a train." },
+                            { kr: "오늘이 어제보다 더워요.", kz: "Бүгін кешегіге қарағанда ыстық.", ru: "Сегодня жарче, чем вчера.", en: "Today is hotter than yesterday." },
+                            { kr: "예스볼 씨가 카이라트 씨보다 한국어를 더 잘합니다.", kz: "Есбол Қайратқа қарағанда корей тілін жақсырақ біледі.", ru: "Есбол знает корейский лучше, чем Кайрат.", en: "Yesbol speaks Korean better than Kairat." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "저는 작은 가방( ___ ) 큰 가방을 더 좋아해요.",
+                                hint: { kz: "Мен кішкентай сөмкеге қарағанда үлкен сөмкені көбірек ұнатамын.", ru: "Я люблю большую сумку больше, чем маленькую.", en: "I like a big bag more than a small bag." },
+                                options: ["보다", "에서", "부터", "처럼"],
+                                answer: "보다",
+                                explanation: { kz: "Салыстыру үшін -보다 жалғанады.", ru: "Для сравнения используется частица -보다.", en: "-보다 is used for comparison." }
+                            },
+                            {
+                                q: "시장은 백화점( ___ ) 물건 값이 싸요.",
+                                hint: { kz: "Базарда әмбебап дүкенге қарағанда заттың бағасы арзан.", ru: "На рынке цены дешевле, чем в универмаге.", en: "Prices at the market are cheaper than at the department store." },
+                                options: ["보다", "하고", "까지", "에게"],
+                                answer: "보다",
+                                explanation: { kz: "백화점보다 — әмбебап дүкенге қарағанда.", ru: "백화점보다 — по сравнению с универмагом.", en: "백화점보다 — compared to a department store." }
+                            },
+                            {
+                                q: "굽이 높은 구두( ___ ) 낮은 구두가 더 편해요.",
+                                hint: { kz: "Өкшесі биік туфлиге қарағанда аласа туфли ыңғайлырақ.", ru: "Туфли на низком каблуке удобнее, чем на высоком.", en: "Low-heeled shoes are more comfortable than high-heeled ones." },
+                                options: ["보다", "만", "도", "이나"],
+                                answer: "보다",
+                                explanation: { kz: "Салыстыру мағынасында 보다 қолданылады.", ru: "В значении сравнения используется 보다.", en: "보다 is used to compare." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Ұшақ пойызға қарағанда жылдам.", ru: "Самолёт быстрее поезда.", en: "An airplane is faster than a train.", words: ["비행기가", "기차보다", "빨라요."] },
+                            { kz: "Кітап дәптерге қарағанда кішкентай.", ru: "Книга меньше тетради.", en: "The book is smaller than the notebook.", words: ["책이", "공책보다", "작아요."] }
+                        ]
+                    },
+                    {
+                        id: "g3_2",
+                        title: "Етістік + -(으)ㄴ (Өткен шақтық анықтауыш)",
+                        meaning: {
+                            kz: "Өткен шақта жасалған іс-әрекетті зат есімге анықтауыш ету («...ған/ген»)",
+                            ru: "Причастие прошедшего времени («сделавший», «купленный»)",
+                            en: "Past tense noun modifier ('the ... that I bought/did')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Дауысты дыбыс немесе <b>ㄹ</b> → <b>-ㄴ</b> (가다 → 간, 살다 → 산).",
+                                "• Дауыссыз дыбыс → <b>-은</b> (먹다 → 먹은, 읽다 → 읽은)."
+                            ],
+                            ru: [
+                                "• Гласная или <b>ㄹ</b> → <b>-ㄴ</b> (가다 → 간, 살다 → 산).",
+                                "• Согласная → <b>-은</b> (먹다 → 먹은, 읽다 → 읽은)."
+                            ],
+                            en: [
+                                "• Vowel or <b>ㄹ</b> → <b>-ㄴ</b> (가다 → 간, 살다 → 산).",
+                                "• Consonant → <b>-은</b> (먹다 → 먹은, 읽다 → 읽은)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "주말에 친구와 같이 간 곳은 침블락입니다.", kz: "Демалыста досыммен бірге барған жер — Шымбұлақ.", ru: "Место, куда мы ездили с другом на выходных — Шымбулак.", en: "The place I went with my friend on the weekend is Shymbulak." },
+                            { kr: "어제 도서관 앞에서 만난 사람은 이 선생님이에요.", kz: "Кеше кітапхана алдында кездестірген адам — Ли мұғалім.", ru: "Человек, которого я встретил вчера у библиотеки — учитель Ли.", en: "The person I met in front of the library yesterday is Teacher Lee." },
+                            { kr: "제가 작년에 여행한 나라는 한국이에요.", kz: "Менің былтыр саяхаттаған елім — Корея.", ru: "Страна, в которую я ездил в прошлом году — Корея.", en: "The country I traveled to last year is Korea." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "어제 시장에서 ( ___ ) 과일은 포도예요.",
+                                hint: { kz: "Кеше базардан сатып алған жемісім — жүзім. (사다)", ru: "Фрукты, купленные вчера на рынке — виноград. (사다)", en: "The fruit I bought at the market yesterday is grapes. (사다)" },
+                                options: ["산", "사는", "살", "샀은"],
+                                answer: "산",
+                                explanation: { kz: "'사다' дауысты дыбысқа аяқталады → 산.", ru: "'사다' оканчивается на гласную → 산.", en: "'사다' ends in a vowel → 산." }
+                            },
+                            {
+                                q: "그저께 극장에서 ( ___ ) 영화는 '사랑'이에요.",
+                                hint: { kz: "Алдыңгүні кинотеатрда көрген фильмім — 'Махаббат'. (보다)", ru: "Фильм, который я смотрел позавчера — «Любовь». (보다)", en: "The movie I watched two days ago is 'Love'. (보다)" },
+                                options: ["본", "보는", "볼", "봤은"],
+                                answer: "본",
+                                explanation: { kz: "'보다' + -ㄴ → 본 영화.", ru: "'보다' + -ㄴ → 본 영화.", en: "'보다' + -ㄴ → 본 영화." }
+                            },
+                            {
+                                q: "어제 제가 ( ___ ) 책은 아주 재미있었어요.",
+                                hint: { kz: "Кеше мен оқыған кітап өте қызық болды. (읽다)", ru: "Книга, которую я читал вчера, была очень интересной. (읽다)", en: "The book I read yesterday was very interesting. (읽다)" },
+                                options: ["읽은", "읽는", "읽을", "읽ㄴ"],
+                                answer: "읽은",
+                                explanation: { kz: "'읽다' дауыссыз дыбысқа аяқталғандықтан -은 жалғанады: 읽은.", ru: "'읽다' оканчивается на согласную → 읽은.", en: "'읽다' ends in a consonant → 읽은." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Кеше осы дүкеннен алған белдемшем ұнамады.", ru: "Юбка, купленная вчера в этом магазине, не понравилась.", en: "I didn't like the skirt I bought at this store yesterday.", words: ["어제", "이", "가게에서", "산", "치마가", "마음에 안 들었어요."] },
+                            { kz: "Былтыр саяхаттаған елім — Корея.", ru: "Страна, куда я путешествовал в прошлом году — Корея.", en: "The country I traveled to last year is Korea.", words: ["작년에", "여행한", "나라는", "한국이에요."] }
+                        ]
+                    },
+                    {
+                        id: "g3_3",
+                        title: "Сын есім + -(으)ㄴ 것 같다",
+                        meaning: {
+                            kz: "Болжам жасау («...сияқты», «...болуы мүмкін»)",
+                            ru: "Предположение («кажется, что...», «похоже, что...»)",
+                            en: "Expressing a guess ('It seems...', 'I think...')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Дауысты дыбыс / <b>ㄹ</b> → <b>-ㄴ 것 같다</b> (바쁘다 → 바쁜 것 같아요).",
+                                "• Дауыссыз дыбыс → <b>-은 것 같다</b> (작다 → 작은 것 같아요).",
+                                "• <b>있다 / 없다</b> → <b>-는 것 같다</b> (재미있는 것 같아요)."
+                            ],
+                            ru: [
+                                "• Гласная / <b>ㄹ</b> → <b>-ㄴ 것 같다</b> (바쁜 것 같아요).",
+                                "• Согласная → <b>-은 것 같다</b> (작은 것 같아요).",
+                                "• <b>있다 / 없다</b> → <b>-는 것 같다</b> (재미있는 것 같아요)."
+                            ],
+                            en: [
+                                "• Vowel / <b>ㄹ</b> → <b>-ㄴ 것 같다</b> (바쁜 것 같아요).",
+                                "• Consonant → <b>-은 것 같다</b> (작은 것 같아요).",
+                                "• <b>있다 / 없다</b> → <b>-는 것 같다</b> (재미있는 것 같아요)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "밖에 날씨가 추운 것 같아요.", kz: "Далада ауа райы суық сияқты.", ru: "Кажется, на улице холодно.", en: "It seems cold outside." },
+                            { kr: "지원 씨가 오늘 기분이 좋지 않은 것 같아요.", kz: "Бүгін Дживонның көңіл-күйі жоқ сияқты.", ru: "Похоже, у Дживон сегодня плохое настроение.", en: "Jiwon doesn't seem to be in a good mood today." },
+                            { kr: "이 치마는 좀 짧은 것 같아요.", kz: "Мына белдемше сәл қысқа сияқты.", ru: "Кажется, эта юбка немного коротковата.", en: "This skirt seems a bit short." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "떡볶이가 너무 ( ___ ). 물을 많이 마셔요.",
+                                hint: { kz: "Токпокки өте ащы сияқты. Суды көп ішіп жатыр. (맵다)", ru: "Токпокки, кажется, очень острые. Пьёт много воды. (맵다)", en: "Tteokbokki seems too spicy. Drinking lots of water. (맵다)" },
+                                options: ["매운 것 같아요", "맵은 것 같아요", "맵는 것 같아요", "매울 것 같아요"],
+                                answer: "매운 것 같아요",
+                                explanation: { kz: "'맵다' сын есімінде 'ㅂ' түсіп '우'-ға айналады → 매운 것 같아요.", ru: "В '맵다' буква 'ㅂ' меняется на '우' → 매운 것 같아요.", en: "In '맵다', 'ㅂ' changes to '우' → 매운 것 같아요." }
+                            },
+                            {
+                                q: "이 영화는 아주 ( ___ ). 사람들이 많이 웃어요.",
+                                hint: { kz: "Мына фильм өте қызық сияқты. (재미있다)", ru: "Этот фильм, кажется, очень интересный. (재미있다)", en: "This movie seems very interesting. (재미있다)" },
+                                options: ["재미있는 것 같아요", "재미있은 것 같아요", "재미있ㄴ 것 같아요", "재미있을 것 같아요"],
+                                answer: "재미있는 것 같아요",
+                                explanation: { kz: "있다/없다 сөздеріне әрқашан -는 것 같다 жалғанады.", ru: "К 있다/없다 всегда присоединяется -는 것 같다.", en: "있다/없다 always take -는 것 같다." }
+                            },
+                            {
+                                q: "방이 너무 ( ___ ). 다른 방을 보여 주세요.",
+                                hint: { kz: "Бөлме өте тар сияқты. (좁다)", ru: "Комната, кажется, слишком тесная. (좁다)", en: "The room seems too narrow. (좁다)" },
+                                options: ["좁은 것 같아요", "좁는 것 같아요", "좁ㄴ 것 같아요", "조운 것 같아요"],
+                                answer: "좁은 것 같아요",
+                                explanation: { kz: "'좁다' дұрыс сын есім → 좁은 것 같아요.", ru: "'좁다' — правильное прилагательное → 좁은 것 같아요.", en: "'좁다' is regular → 좁은 것 같아요." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Далада ауа райы суық сияқты.", ru: "Кажется, на улице холодно.", en: "It seems cold outside.", words: ["밖에", "날씨가", "추운", "것", "같아요."] },
+                            { kz: "Мына белдемше сәл қысқа сияқты.", ru: "Кажется, эта юбка немного коротковата.", en: "This skirt seems a bit short.", words: ["이", "치마는", "좀", "짧은", "것 같아요."] }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { kr: "송이", kz: "Тал / Шоқ (гүл, жүзім)", ru: "Ветка / Гроздь (цветы, виноград)", en: "Bunch / Stem (flowers, grapes)" },
+                    { kr: "대", kz: "Дана (көлік, техника)", ru: "Штука (машины, техника)", en: "Unit (cars, computers, machines)" },
+                    { kr: "상자", kz: "Қорап (жәшік)", ru: "Коробка / Ящик", en: "Box" },
+                    { kr: "그루", kz: "Түп (ағаштар)", ru: "Дерево (счётное слово)", en: "Counter for trees" },
+                    { kr: "자루", kz: "Дана (қалам, қарындаш)", ru: "Штука (ручки, карандаши)", en: "Counter for pencils, pens" },
+                    { kr: "봉지", kz: "Қалта / Пакет", ru: "Пакет / Мешочек", en: "Plastic bag / Packet" },
+                    { kr: "바구니", kz: "Себет", ru: "Корзина", en: "Basket" },
+                    { kr: "쌍 / 켤레", kz: "Жұп (сырға / аяқ киім)", ru: "Пара (серьги / обувь, носки)", en: "Pair (earrings / shoes, socks)" },
+                    { kr: "벌", kz: "Дана / Комплект (киім)", ru: "Комплект (одежда)", en: "Counter for outfits/clothes" },
+                    { kr: "계산하다", kz: "Есеп айырысу / Төлеу", ru: "Оплачивать / Рассчитываться", en: "To pay / Checkout" },
+                    { kr: "환불하다", kz: "Ақшасын қайтарып алу", ru: "Делать возврат денег", en: "To refund" },
+                    { kr: "교환하다 / 바꾸다", kz: "Айырбастау / Ауыстыру", ru: "Обменивать / Менять", en: "To exchange / Change" },
+                    { kr: "영수증", kz: "Түбіртек (чек)", ru: "Чек / Квитанция", en: "Receipt" },
+                    { kr: "깎아 주세요", kz: "Бағасын түсіріңізші", ru: "Сделайте скидку, пожалуйста", en: "Please give a discount" },
+                    { kr: "유행이다", kz: "Сәнде болу (тренд)", ru: "Быть в моде", en: "To be in fashion / trendy" }
+                ]
+            },
+            {
+                id: 4,
+                krTitle: "건강",
+                title: { kz: "Денсаулық (건강)", ru: "Здоровье (건강)", en: "Health (건강)" },
+                desc: {
+                    kz: "Ауру белгілерін айту, себепті түсіндіру, күйдің өзгеруі және міндеттілік.",
+                    ru: "Симптомы болезней, причина, изменение состояния и долженствование.",
+                    en: "Symptoms, stating reasons, change of state, and obligation."
+                },
+                grammars: [
+                    {
+                        id: "g4_1",
+                        title: "-기 때문에 / 때문(이다)",
+                        meaning: {
+                            kz: "Себепті білдіру («...себепті», «...болғандықтан»)",
+                            ru: "Выражение причины («потому что...», «из-за...»)",
+                            en: "Expressing reason ('Because...', 'Due to...')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• <b>Етістік / Сын есім + -기 때문에</b> (아프기 때문에).",
+                                "• <b>Зат есім + (이)기 때문에</b> (외국인이기 때문에).",
+                                "• <b>Зат есім + 때문에</b> (감기 때문에)."
+                            ],
+                            ru: [
+                                "• <b>Глагол / Прил. + -기 때문에</b> (아프기 때문에).",
+                                "• <b>Сущ. + (이)기 때문에</b> (외국인이기 때문에).",
+                                "• <b>Сущ. + 때문에</b> (감기 때문에)."
+                            ],
+                            en: [
+                                "• <b>Verb / Adj. + -기 때문에</b> (아프기 때문에).",
+                                "• <b>Noun + (이)기 때문에</b> (외국인이기 때문에).",
+                                "• <b>Noun + 때문에</b> (감기 때문에)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "머리가 아프기 때문에 병원에 가요.", kz: "Басым ауырғандықтан ауруханаға барамын.", ru: "Поскольку болит голова, я иду в больницу.", en: "Because my head hurts, I am going to the hospital." },
+                            { kr: "내일 시험을 보기 때문에 도서관에서 공부했어요.", kz: "Ертең емтихан тапсыратындықтан кітапханада оқыдым.", ru: "Так как завтра экзамен, я занимался в библиотеке.", en: "Because I have an exam tomorrow, I studied at the library." },
+                            { kr: "감기 때문에 집에서 쉬어요.", kz: "Тұмауға байланысты үйде демалып жатырмын.", ru: "Из-за простуды отдыхаю дома.", en: "I am resting at home due to a cold." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "어제 아팠( ___ ) 학교에 못 갔어요.",
+                                hint: { kz: "Кеше ауырып қалғандықтан мектепке бара алмадым.", ru: "Вчера болел, поэтому не смог пойти в школу.", en: "Because I was sick yesterday, I couldn't go to school." },
+                                options: ["기 때문에", "이기 때문에", "때문에", "아도"],
+                                answer: "기 때문에",
+                                explanation: { kz: "Өткен шақ түбіріне (아팠-) -기 때문에 жалғанады.", ru: "К основе прош. времени (아팠-) присоединяется -기 때문에.", en: "Attaches to past tense stem (아팠-) + -기 때문에." }
+                            },
+                            {
+                                q: "오늘 휴일( ___ ) 은행 문을 닫았어요.",
+                                hint: { kz: "Бүгін демалыс күні болғандықтан банк жабық.", ru: "Сегодня выходной, поэтому банк закрыт.", en: "Because today is a holiday, the bank is closed." },
+                                options: ["이기 때문에", "기 때문에", "아/어서", "지만"],
+                                answer: "이기 때문에",
+                                explanation: { kz: "휴일 — зат есім, сондықтан -이기 때문에 жалғанады.", ru: "휴일 — существительное, поэтому -이기 때문에.", en: "휴일 is a noun, so it takes -이기 때문에." }
+                            },
+                            {
+                                q: "요즘 회사 일( ___ ) 아주 바빠요.",
+                                hint: { kz: "Соңғы кездері жұмысқа байланысты қолым өте бос емес.", ru: "В последнее время очень занят из-за работы.", en: "I'm very busy lately because of work." },
+                                options: ["때문에", "기 때문에", "이기 때문에", "보다"],
+                                answer: "때문에",
+                                explanation: { kz: "Зат есімнен кейін тікелей 때문에 қолданылады: 일 때문에.", ru: "После существительного сразу ставится 때문에: 일 때문에.", en: "Directly follows a noun: 일 때문에." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Басым ауырғандықтан ауруханаға барамын.", ru: "Так как болит голова, я иду в больницу.", en: "Because my head hurts, I am going to the hospital.", words: ["머리가", "아프기", "때문에", "병원에", "가요."] },
+                            { kz: "Тұмауға байланысты үйде демалып жатырмын.", ru: "Из-за простуды отдыхаю дома.", en: "I am resting at home due to a cold.", words: ["감기", "때문에", "집에서", "쉬어요."] }
+                        ]
+                    },
+                    {
+                        id: "g4_2",
+                        title: "Сын есім + -아/어지다",
+                        meaning: {
+                            kz: "Бір күйдің немесе сапаның біртіндеп өзгеруі («...болып кету»)",
+                            ru: "Постепенное изменение состояния («становиться каким-либо»)",
+                            en: "Change of state ('To become + adjective')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Соңғы дауысты <b>ㅏ, ㅗ</b> → <b>-아지다</b> (좋아지다, 작아지다).",
+                                "• Басқа дауыстылар → <b>-어지다</b> (추워지다, 길어지다).",
+                                "• <b>하다</b> → <b>-해지다</b> (건강해지다, 깨끗해지다)."
+                            ],
+                            ru: [
+                                "• Последняя гласная <b>ㅏ, ㅗ</b> → <b>-아지다</b> (좋아지다).",
+                                "• Остальные гласные → <b>-어지다</b> (추워지다, 길어지다).",
+                                "• <b>하다</b> → <b>-해지다</b> (건강해지다, 깨끗해지다)."
+                            ],
+                            en: [
+                                "• Last vowel <b>ㅏ, ㅗ</b> → <b>-아지다</b> (좋아지다).",
+                                "• Other vowels → <b>-어지다</b> (추워지다, 길어지다).",
+                                "• <b>하다</b> → <b>-해지다</b> (건강해지다, 깨끗해지다)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "어제보다 기분이 좋아졌어요.", kz: "Кешегіге қарағанда көңіл-күйім жақсарып қалды.", ru: "Настроение стало лучше, чем вчера.", en: "I feel better than yesterday." },
+                            { kr: "날씨가 많이 추워졌어요.", kz: "Ауа райы қатты суып кетті.", ru: "Погода сильно похолодала.", en: "The weather has gotten much colder." },
+                            { kr: "청소를 해서 집이 깨끗해졌어요.", kz: "Тазалық жасағандықтан үй тазарып қалды.", ru: "Сделал уборку, и дома стало чисто.", en: "The house became clean because I cleaned." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "매일 운동을 해서 몸이 아주 ( ___ ).",
+                                hint: { kz: "Күн сайын спортпен айналысқандықтан денем өте сау болып кетті. (건강하다)", ru: "Занимаюсь спортом каждый день, и тело стало очень здоровым. (건강하다)", en: "I exercise every day, so my body became very healthy. (건강하다)" },
+                                options: ["건강해졌어요", "건강아졌어요", "건강어졌어요", "건강해 돼요"],
+                                answer: "건강해졌어요",
+                                explanation: { kz: "건강하다 → 건강해지다 → 건강해졌어요.", ru: "건강하다 → 건강해지다 → 건강해졌어요.", en: "건강하다 → 건강해지다 → 건강해졌어요." }
+                            },
+                            {
+                                q: "겨울이 되어서 낮보다 밤이 더 ( ___ ).",
+                                hint: { kz: "Қыс келгендіктен күнге қарағанда түн ұзарып кетті. (길다)", ru: "Наступила зима, и ночь стала длиннее дня. (길다)", en: "Winter came, so nights became longer than days. (길다)" },
+                                options: ["길어졌어요", "길아졌어요", "길해졌어요", "길어 돼요"],
+                                answer: "길어졌어요",
+                                explanation: { kz: "'길다' түбірінде 'ㅣ' дауыстысы бар → 길어지다.", ru: "В основе '길다' гласная 'ㅣ' → 길어지다.", en: "'길다' has vowel 'ㅣ' → 길어지다." }
+                            },
+                            {
+                                q: "6월이 되니까 날씨가 많이 ( ___ ).",
+                                hint: { kz: "Маусым айы келгендіктен ауа райы қатты ысып кетті. (덥다)", ru: "Наступил июнь, и погода стала намного жарче. (덥다)", en: "Since it's June, the weather has gotten much hotter. (덥다)" },
+                                options: ["더워졌어요", "덥어졌어요", "더와졌어요", "더워 됐어요"],
+                                answer: "더워졌어요",
+                                explanation: { kz: "'덥다' → 더워 + 지다 → 더워졌어요.", ru: "'덥다' → 더워 + 지다 → 더워졌어요.", en: "'덥다' → 더워 + 지다 → 더워졌어요." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Ауа райы қатты суып кетті.", ru: "Погода сильно похолодала.", en: "The weather has gotten much colder.", words: ["날씨가", "많이", "추워졌어요."] },
+                            { kz: "Тазалық жасағандықтан үй тазарып қалды.", ru: "Сделал уборку, и дома стало чисто.", en: "The house became clean because I cleaned.", words: ["청소를", "해서", "집이", "깨끗해졌어요."] }
+                        ]
+                    },
+                    {
+                        id: "g4_3",
+                        title: "-아/어야 되다 (하다)",
+                        meaning: {
+                            kz: "Міндеттілік, қажеттілік («...керек», «...тиіс»)",
+                            ru: "Долженствование, необходимость («нужно...», «должен...»)",
+                            en: "Obligation / Necessity ('Must...', 'Have to...')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Соңғы дауысты <b>ㅏ, ㅗ</b> → <b>-아야 되다</b> (가다 → 가야 돼요).",
+                                "• Басқа дауыстылар → <b>-어야 되다</b> (먹다 → 먹어야 돼요).",
+                                "• <b>하다</b> → <b>-해야 되다</b> (공부하다 → 공부해야 돼요)."
+                            ],
+                            ru: [
+                                "• Последняя гласная <b>ㅏ, ㅗ</b> → <b>-아야 되다</b> (가야 돼요).",
+                                "• Остальные гласные → <b>-어야 되다</b> (먹어야 돼요).",
+                                "• <b>하다</b> → <b>-해야 되다</b> (공부해야 돼요)."
+                            ],
+                            en: [
+                                "• Last vowel <b>ㅏ, ㅗ</b> → <b>-아야 되다</b> (가야 돼요).",
+                                "• Other vowels → <b>-어야 되다</b> (먹어야 돼요).",
+                                "• <b>하다</b> → <b>-해야 되다</b> (공부해야 돼요)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "9시까지 학교에 와야 돼요.", kz: "Сағат 9-ға дейін мектепке келу керек.", ru: "Нужно прийти в школу до 9 часов.", en: "You have to come to school by 9 o'clock." },
+                            { kr: "이 약을 먹고 푹 쉬어야 됩니다.", kz: "Мына дәріні ішіп, жақсылап демалу керек.", ru: "Нужно выпить это лекарство и хорошо отдохнуть.", en: "You must take this medicine and rest well." },
+                            { kr: "내일이 시험이어서 열심히 공부해야 돼요.", kz: "Ертең емтихан болғандықтан тырысып оқу керек.", ru: "Завтра экзамен, поэтому нужно усердно учиться.", en: "Tomorrow is the exam, so I have to study hard." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "감기에 걸렸어요. 약을 먹고 푹 ( ___ ).",
+                                hint: { kz: "Тұмауратып қалдым. Дәрі ішіп жақсылап демалуым керек. (쉬다)", ru: "Простудился. Нужно выпить лекарство и хорошо отдохнуть. (쉬다)", en: "I caught a cold. I need to take medicine and rest well. (쉬다)" },
+                                options: ["쉬어야 돼요", "쉬아야 돼요", "쉬해도 돼요", "쉬면 안 돼요"],
+                                answer: "쉬어야 돼요",
+                                explanation: { kz: "'쉬다' түбірі 'ㅟ' дауыстысына аяқталады → 쉬어야 돼요.", ru: "Основа '쉬다' оканчивается на 'ㅟ' → 쉬어야 돼요.", en: "'쉬다' ends in vowel 'ㅟ' → 쉬어야 돼요." }
+                            },
+                            {
+                                q: "건강을 위해서 담배를 ( ___ ).",
+                                hint: { kz: "Денсаулық үшін темекіні тастау керек. (끊다)", ru: "Ради здоровья нужно бросить курить. (끊다)", en: "For your health, you must quit smoking. (끊다)" },
+                                options: ["끊어야 돼요", "끊아야 돼요", "끊해도 돼요", "끊어도 돼요"],
+                                answer: "끊어야 돼요",
+                                explanation: { kz: "'끊다' түбірі 'ㅡ' дауыстысына аяқталады → 끊어야 돼요.", ru: "Основа '끊다' содержит 'ㅡ' → 끊어야 돼요.", en: "'끊다' has vowel 'ㅡ' → 끊어야 돼요." }
+                            },
+                            {
+                                q: "이가 아파요. 빨리 치과에 ( ___ ).",
+                                hint: { kz: "Тісім ауырып тұр. Тез тіс дәрігеріне баруым керек. (가다)", ru: "Болит зуб. Нужно срочно идти к стоматологу. (가다)", en: "My tooth hurts. I must go to the dentist quickly. (가다)" },
+                                options: ["가야 돼요", "가어야 돼요", "가해도 돼요", "가면 안 돼요"],
+                                answer: "가야 돼요",
+                                explanation: { kz: "'가다' түбірі 'ㅏ' дауыстысына аяқталады → 가야 돼요.", ru: "'가다' оканчивается на 'ㅏ' → 가야 돼요.", en: "'가다' ends in 'ㅏ' → 가야 돼요." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Мына дәріні ішіп, жақсылап демалу керек.", ru: "Нужно выпить это лекарство и хорошо отдохнуть.", en: "You must take this medicine and rest well.", words: ["이", "약을", "먹고", "푹", "쉬어야", "됩니다."] },
+                            { kz: "Сағат 9-ға дейін мектепке келу керек.", ru: "Нужно прийти в школу до 9 часов.", en: "You have to come to school by 9 o'clock.", words: ["9시까지", "학교에", "와야", "돼요."] }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { kr: "감기에 걸리다", kz: "Тұмауратып қалу", ru: "Простудиться", en: "To catch a cold" },
+                    { kr: "기침하다", kz: "Жөтелу", ru: "Кашлять", en: "To cough" },
+                    { kr: "열이 나다", kz: "Ыстығы көтерілу (температура)", ru: "Поднялась температура (жар)", en: "To have a fever" },
+                    { kr: "콧물이 나오다", kz: "Мұрыннан су ағу", ru: "Насморк", en: "To have a runny nose" },
+                    { kr: "배탈이 나다", kz: "Іші ауыру (асқазан бұзылу)", ru: "Расстройство желудка", en: "To have a stomachache / upset stomach" },
+                    { kr: "소화가 안 되다", kz: "Ас қорытылмау", ru: "Несварение желудка", en: "To have indigestion" },
+                    { kr: "다치다 / 상처가 나다", kz: "Жарақаттану / Жара түсу", ru: "Пораниться / Получить травму", en: "To get hurt / Get a wound" },
+                    { kr: "피가 나다", kz: "Қан ағу", ru: "Идёт кровь", en: "To bleed" },
+                    { kr: "내과 / 외과", kz: "Терапия / Хирургия", ru: "Терапия / Хирургия", en: "Internal medicine / Surgery" },
+                    { kr: "소아과", kz: "Педиатрия (балалар дәрігері)", ru: "Педиатрия", en: "Pediatrics" },
+                    { kr: "이비인후과", kz: "ЛОР (құлақ-мұрын-тамақ)", ru: "ЛОР (отоларингология)", en: "ENT clinic" },
+                    { kr: "안과 / 치과", kz: "Көз дәрігері / Тіс дәрігері", ru: "Офтальмология / Стоматология", en: "Ophthalmology / Dental clinic" },
+                    { kr: "소화제 / 진통제", kz: "Ас қорыту дәрісі / Ауырсынуды басатын дәрі", ru: "Средство для пищеварения / Обезболивающее", en: "Digestive medicine / Painkiller" },
+                    { kr: "해열제 / 감기약", kz: "Ыстық түсіретін / Тұмау дәрісі", ru: "Жаропонижающее / Лекарство от простуды", en: "Fever reducer / Cold medicine" },
+                    { kr: "식후 30분", kz: "Тамақтан кейін 30 минуттан соң", ru: "Через 30 минут после еды", en: "30 minutes after a meal" }
+                ]
+            },
+            {
+                id: 5,
+                krTitle: "이메일과 편지",
+                title: { kz: "Электронды пошта және хат", ru: "Электронная почта и письмо", en: "Email & Letters (이메일과 편지)" },
+                desc: {
+                    kz: "Екі әрекетті қатар істеу, сыпайы өтініш жасау және келер шақтық анықтауыш.",
+                    ru: "Одновременные действия, вежливая просьба и причастие будущего времени.",
+                    en: "Simultaneous actions, polite requests, and future noun modifiers."
+                },
+                grammars: [
+                    {
+                        id: "g5_1",
+                        title: "-(으)면서",
+                        meaning: {
+                            kz: "Екі іс-әрекеттің бір уақытта қатар орындалуы («...отырып», «...жүріп»)",
+                            ru: "Одновременное выполнение двух действий («делая что-то, делать другое»)",
+                            en: "Doing two actions simultaneously ('While doing...')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Дауысты дыбыс немесе <b>ㄹ</b> → <b>-면서</b> (가다 → 가면서).",
+                                "• Дауыссыз дыбыс → <b>-으면서</b> (읽다 → 읽으면서)."
+                            ],
+                            ru: [
+                                "• Гласная или <b>ㄹ</b> → <b>-면서</b> (가다 → 가면서).",
+                                "• Согласная → <b>-으면서</b> (읽다 → 읽으면서)."
+                            ],
+                            en: [
+                                "• Vowel or <b>ㄹ</b> → <b>-면서</b> (가다 → 가면서).",
+                                "• Consonant → <b>-으면서</b> (읽다 → 읽으면서)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "커피를 마시면서 이야기해요.", kz: "Кофе ішіп отырып әңгімелесеміз.", ru: "Разговариваем, попивая кофе.", en: "We talk while drinking coffee." },
+                            { kr: "음악을 들으면서 공부해요.", kz: "Музыка тыңдап отырып сабақ оқимын.", ru: "Учусь, слушая музыку.", en: "I study while listening to music." },
+                            { kr: "길을 걸으면서 전화를 하면 안 돼요.", kz: "Жолда жүріп келе жатып телефонмен сөйлесуге болмайды.", ru: "Нельзя разговаривать по телефону на ходу.", en: "You shouldn't talk on the phone while walking." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "어머니는 노래를 부르( ___ ) 요리를 하세요.",
+                                hint: { kz: "Анам ән айтып жүріп тамақ пісіреді. (부르다)", ru: "Мама готовит, напевая песню. (부르다)", en: "Mom cooks while singing a song. (부르다)" },
+                                options: ["면서", "으면서", "아서", "지만"],
+                                answer: "면서",
+                                explanation: { kz: "'부르다' түбірі дауысты дыбысқа аяқталады → 부르면서.", ru: "'부르다' оканчивается на гласную → 부르면서.", en: "'부르다' ends in a vowel → 부르면서." }
+                            },
+                            {
+                                q: "친구하고 밥을 먹( ___ ) 이야기를 했어요.",
+                                hint: { kz: "Досыммен тамақ ішіп отырып әңгімелестік. (먹다)", ru: "Мы разговаривали с другом во время еды. (먹다)", en: "I talked with my friend while eating. (먹다)" },
+                                options: ["으면서", "면서", "아서", "으니까"],
+                                answer: "으면서",
+                                explanation: { kz: "'먹다' дауыссыз дыбысқа аяқталғандықтан -으면서 жалғанады: 먹으면서.", ru: "'먹다' оканчивается на согласную → 먹으면서.", en: "'먹다' ends in a consonant → 먹으면서." }
+                            },
+                            {
+                                q: "한국 드라마를 보( ___ ) 한국어를 배워요.",
+                                hint: { kz: "Корей дорамасын көре отырып корей тілін үйренемін. (보다)", ru: "Учу корейский, смотря дорамы. (보다)", en: "I learn Korean while watching K-dramas. (보다)" },
+                                options: ["면서", "으면서", "고", "러"],
+                                answer: "면서",
+                                explanation: { kz: "'보다' + -면서 → 보면서.", ru: "'보다' + -면서 → 보면서.", en: "'보다' + -면서 → 보면서." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Кофе ішіп отырып әңгімелесеміз.", ru: "Разговариваем, попивая кофе.", en: "We talk while drinking coffee.", words: ["커피를", "마시면서", "이야기해요."] },
+                            { kz: "Музыка тыңдай отырып сабақ оқуға бола ма?", ru: "Можно учиться, слушая музыку?", en: "May I study while listening to music?", words: ["음악을", "들으면서", "공부해도", "돼요?"] }
+                        ]
+                    },
+                    {
+                        id: "g5_2",
+                        title: "-아/어 주다 (드리다)",
+                        meaning: {
+                            kz: "Біреуге көмек көрсету немесе сыпайы өтініш жасау («...беріңізші»)",
+                            ru: "Выполнение действия для кого-то или вежливая просьба",
+                            en: "Doing something for someone / Making a polite request"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Соңғы дауысты <b>ㅏ, ㅗ</b> → <b>-아 주다</b> (깎아 주세요).",
+                                "• Басқа дауыстылар → <b>-어 주다</b> (읽어 주세요).",
+                                "• <b>하다</b> → <b>-해 주다</b> (설명해 주세요)."
+                            ],
+                            ru: [
+                                "• Последняя гласная <b>ㅏ, ㅗ</b> → <b>-아 주다</b> (깎아 주세요).",
+                                "• Остальные гласные → <b>-어 주다</b> (읽어 주세요).",
+                                "• <b>하다</b> → <b>-해 주다</b> (설명해 주세요)."
+                            ],
+                            en: [
+                                "• Last vowel <b>ㅏ, ㅗ</b> → <b>-아 주다</b> (깎아 주세요).",
+                                "• Other vowels → <b>-어 주다</b> (읽어 주세요).",
+                                "• <b>하다</b> → <b>-해 주다</b> (설명해 주세요)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "칠판에 써 주세요.", kz: "Тақтаға жазып беріңізші.", ru: "Напишите, пожалуйста, на доске.", en: "Please write it on the board." },
+                            { kr: "비싼 것 같은데, 조금만 깎아 주세요.", kz: "Қымбат сияқты, сәл түсіріп беріңізші.", ru: "Кажется дороговато, сделайте небольшую скидку.", en: "It seems expensive, please give a small discount." },
+                            { kr: "한국어 숙제를 좀 도와줄 수 있어요?", kz: "Корей тілі үй жұмысына сәл көмектесіп жібере аласыз ба?", ru: "Не могли бы вы помочь с домашним заданием по корейскому?", en: "Could you help me with my Korean homework?" }
+                        ],
+                        quizzes: [
+                            {
+                                q: "잘 모르겠어요. 다시 한번 설명( ___ ).",
+                                hint: { kz: "Жақсы түсінбедім. Тағы бір рет түсіндіріп беріңізші. (설명하다)", ru: "Не совсем понял. Объясните, пожалуйста, ещё раз. (설명하다)", en: "I don't quite understand. Please explain one more time. (설명하다)" },
+                                options: ["해 주세요", "하 주세요", "아 주세요", "어 주세요"],
+                                answer: "해 주세요",
+                                explanation: { kz: "설명하다 → 설명해 주세요.", ru: "설명하다 → 설명해 주세요.", en: "설명하다 → 설명해 주세요." }
+                            },
+                            {
+                                q: "이 이메일을 한국어로 번역( ___ ).",
+                                hint: { kz: "Мына хатты корей тіліне аударып беріңізші. (번역하다)", ru: "Переведите, пожалуйста, это письмо на корейский. (번역하다)", en: "Please translate this email into Korean. (번역하다)" },
+                                options: ["해 주세요", "어 주세요", "아 주세요", "고 주세요"],
+                                answer: "해 주세요",
+                                explanation: { kz: "번역하다 → 번역해 주세요.", ru: "번역하다 → 번역해 주세요.", en: "번역하다 → 번역해 주세요." }
+                            },
+                            {
+                                q: "창문 좀 열( ___ ). 방이 너무 더워요.",
+                                hint: { kz: "Терезені ашып жіберіңізші. Бөлме өте ыстық. (열다)", ru: "Откройте, пожалуйста, окно. В комнате очень жарко. (열다)", en: "Please open the window. The room is too hot. (열다)" },
+                                options: ["어 주세요", "아 주세요", "해 주세요", "고 주세요"],
+                                answer: "어 주세요",
+                                explanation: { kz: "'열다' түбірінде 'ㅕ' дауыстысы бар → 열어 주세요.", ru: "В основе '열다' гласная 'ㅕ' → 열어 주세요.", en: "'열다' has vowel 'ㅕ' → 열어 주세요." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Тақтаға жазып беріңізші.", ru: "Напишите, пожалуйста, на доске.", en: "Please write it on the board.", words: ["칠판에", "써", "주세요."] },
+                            { kz: "Сәл бағасын түсіріп беріңізші.", ru: "Сделайте небольшую скидку, пожалуйста.", en: "Please lower the price a little.", words: ["조금만", "깎아", "주세요."] }
+                        ]
+                    },
+                    {
+                        id: "g5_3",
+                        title: "Етістік + -(으)ㄹ (Келер шақтық анықтауыш)",
+                        meaning: {
+                            kz: "Алдағы уақытта істелетін іс-әрекетті зат есімге анықтауыш ету («...атын/етін»)",
+                            ru: "Причастие будущего времени («который будет сделан»)",
+                            en: "Future tense noun modifier ('the ... that I will do')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Дауысты дыбыс немесе <b>ㄹ</b> → <b>-ㄹ</b> (가다 → 갈, 만들다 → 만들).",
+                                "• Дауыссыз дыбыс → <b>-을</b> (먹다 → 먹을, 읽다 → 읽을)."
+                            ],
+                            ru: [
+                                "• Гласная или <b>ㄹ</b> → <b>-ㄹ</b> (가다 → 갈, 만들다 → 만들).",
+                                "• Согласная → <b>-을</b> (먹다 → 먹을, 읽다 → 읽을)."
+                            ],
+                            en: [
+                                "• Vowel or <b>ㄹ</b> → <b>-ㄹ</b> (가다 → 갈, 만들다 → 만들).",
+                                "• Consonant → <b>-을</b> (먹다 → 먹을, 읽다 → 읽을)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "주말에 읽을 책을 샀어요.", kz: "Демалыста оқитын кітап сатып алдым.", ru: "Купил книгу, которую буду читать на выходных.", en: "I bought a book to read on the weekend." },
+                            { kr: "내일 친구에게 보낼 편지를 쓰고 있어요.", kz: "Ертең досыма жіберетін хатты жазып отырмын.", ru: "Пишу письмо, которое отправлю другу завтра.", en: "I am writing a letter to send to my friend tomorrow." },
+                            { kr: "오늘 저녁에 먹을 음식을 준비해요.", kz: "Бүгін кешке жейтін тамақты дайындаймын.", ru: "Готовлю еду, которую будем есть сегодня вечером.", en: "I am preparing food to eat tonight." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "이번 방학에 ( ___ ) 나라가 어디예요?",
+                                hint: { kz: "Осы каникулда саяхаттайтын еліңіз қайсы? (여행하다)", ru: "В какую страну вы поедете на этих каникулах? (여행하다)", en: "Which country will you travel to this vacation? (여행하다)" },
+                                options: ["여행할", "여행한", "여행하는", "여행을"],
+                                answer: "여행할",
+                                explanation: { kz: "Келер шақтық анықтауыш үшін дауыстыға аяқталған түбірге -ㄹ жалғанады: 여행할.", ru: "Для причастия будущего времени к гласной добавляется -ㄹ: 여행할.", en: "Future modifier adds -ㄹ to vowel stems: 여행할." }
+                            },
+                            {
+                                q: "파티에서 ( ___ ) 음식을 많이 만들었어요.",
+                                hint: { kz: "Кеште жейтін тамақты көп жасадық. (먹다)", ru: "Приготовили много еды для вечеринки. (먹다)", en: "We made a lot of food to eat at the party. (먹다)" },
+                                options: ["먹을", "먹은", "먹는", "먹ㄹ"],
+                                answer: "먹을",
+                                explanation: { kz: "'먹다' дауыссызға аяқталғандықтан -을 жалғанады: 먹을.", ru: "'먹다' оканчивается на согласную → 먹을.", en: "'먹다' ends in a consonant → 먹을." }
+                            },
+                            {
+                                q: "친구에게 ( ___ ) 선물을 고르고 있어요.",
+                                hint: { kz: "Досыма сыйлайтын сыйлықты таңдап жатырмын. (주다)", ru: "Выбираю подарок, который подарю другу. (주다)", en: "I'm choosing a gift to give to my friend. (주다)" },
+                                options: ["줄", "준", "주는", "주을"],
+                                answer: "줄",
+                                explanation: { kz: "'주다' + -ㄹ → 줄 선물.", ru: "'주다' + -ㄹ → 줄 선물.", en: "'주다' + -ㄹ → 줄 선물." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Демалыста оқитын кітап сатып алдым.", ru: "Купил книгу, которую буду читать на выходных.", en: "I bought a book to read on the weekend.", words: ["주말에", "읽을", "책을", "샀어요."] },
+                            { kz: "Ертең жіберетін хатты жазып отырмын.", ru: "Пишу письмо, которое отправлю завтра.", en: "I am writing a letter to send tomorrow.", words: ["내일", "보낼", "편지를", "쓰고 있어요."] }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { kr: "편지 / 이메일", kz: "Хат / Электронды пошта", ru: "Письмо / Электронная почта", en: "Letter / Email" },
+                    { kr: "카드 / 엽서", kz: "Ашық хат / Пошта карточкасы", ru: "Открытка / Почтовая карточка", en: "Card / Postcard" },
+                    { kr: "소포", kz: "Сәлемдеме (посылка)", ru: "Посылка", en: "Parcel / Package" },
+                    { kr: "우표", kz: "Пошта маркасы", ru: "Почтовая марка", en: "Postage stamp" },
+                    { kr: "우표를 붙이다", kz: "Марка жапсыру", ru: "Наклеить марку", en: "To put on a stamp" },
+                    { kr: "소포를 부치다", kz: "Сәлемдеме жөнелту", ru: "Отправить посылку", en: "To send a parcel" },
+                    { kr: "봉투", kz: "Конверт", ru: "Конверт", en: "Envelope" },
+                    { kr: "우편번호", kz: "Пошта индексі", ru: "Почтовый индекс", en: "Postal code / Zip code" },
+                    { kr: "보내는 사람", kz: "Жіберуші", ru: "Отправитель", en: "Sender" },
+                    { kr: "받는 사람", kz: "Алушы", ru: "Получатель", en: "Recipient" },
+                    { kr: "제목", kz: "Тақырып (хат тақырыбы)", ru: "Тема (письма)", en: "Subject / Title" },
+                    { kr: "답장", kz: "Жауап хат", ru: "Ответное письмо", en: "Reply" },
+                    { kr: "안부를 전하다", kz: "Сәлем жолдау / Хал сұрау", ru: "Передавать привет / Спрашивать о делах", en: "To send regards" },
+                    { kr: "문자 메시지", kz: "SMS хабарлама", ru: "SMS-сообщение", en: "Text message" },
+                    { kr: "귀하 / 드림", kz: "Құрметті ...-ға / ...-дан", ru: "Уважаемому ... / От ... (в письме)", en: "Dear ... / Sincerely ... (in letters)" }
+                ]
+            },
+            {
+                id: 6,
+                krTitle: "길 안내",
+                title: { kz: "Жол көрсету (길 안내)", ru: "Указание дороги (길 안내)", en: "Giving Directions (길 안내)" },
+                desc: {
+                    kz: "Іс-әрекеттің бірізділігі, әрекеттің ауысуы, білу/білмеу және реттік сандар.",
+                    ru: "Последовательность действий, смена действия, знание/незнание и порядковые числительные.",
+                    en: "Sequence of actions, interruption/shift, knowing/not knowing, and ordinal numbers."
+                },
+                grammars: [
+                    {
+                        id: "g6_1",
+                        title: "-아/어서 (Іс-әрекет бірізділігі)",
+                        meaning: {
+                            kz: "Бір әрекетті жасап, соның нәтижесінде келесі әрекетке көшу («...ып/іп»)",
+                            ru: "Последовательность связанных действий («сделав одно, сделать другое»)",
+                            en: "Sequential actions ('Do A and then B')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• <b>가다, 오다, 서다, 앉다, 만나다, 사다</b> етістіктерімен жиі келеді.",
+                                "• *Шақ жұрнағы (-았/었-) тек соңғы етістікке жалғанады!"
+                            ],
+                            ru: [
+                                "• Часто используется с <b>가다, 오다, 서다, 앉다, 만나다, 사다</b>.",
+                                "• *Суффикс времени (-았/었-) ставится только в конце!"
+                            ],
+                            en: [
+                                "• Often used with <b>가다, 오다, 서다, 앉다, 만나다, 사다</b>.",
+                                "• *Tense markers (-았/었-) only attach to the final verb!"
+                            ]
+                        },
+                        examples: [
+                            { kr: "똑바로 가서 오른쪽으로 가세요.", kz: "Түзу барып, оңға бұрылыңыз.", ru: "Идите прямо и поверните направо.", en: "Go straight and turn right." },
+                            { kr: "백화점에 가서 옷을 샀어요.", kz: "Әмбебап дүкенге барып киім сатып алдым.", ru: "Пошёл в универмаг и купил одежду.", en: "I went to the department store and bought clothes." },
+                            { kr: "친구를 만나서 같이 영화를 봤어요.", kz: "Досыммен кездесіп бірге кино көрдік.", ru: "Встретился с другом и вместе посмотрели кино.", en: "I met my friend and watched a movie together." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "도서관에 ( ___ ) 책을 빌렸어요.",
+                                hint: { kz: "Кітапханаға барып кітап алдым. (가다)", ru: "Пошёл в библиотеку и взял книгу. (가다)", en: "I went to the library and borrowed a book. (가다)" },
+                                options: ["가서", "갔어서", "가면서", "가다가"],
+                                answer: "가서",
+                                explanation: { kz: "-아/어서 алдында өткен шақ жұрнағы қолданылмайды: 가서.", ru: "Перед -아/어서 суффикс прош. времени не ставится: 가서.", en: "Past tense is never used before -아/어서: 가서." }
+                            },
+                            {
+                                q: "시장에서 과일을 ( ___ ) 집에 왔어요.",
+                                hint: { kz: "Базардан жеміс сатып алып үйге келдім. (사다)", ru: "Купил фрукты на рынке и пришёл домой. (사다)", en: "I bought fruit at the market and came home. (사다)" },
+                                options: ["사서", "샀어서", "사면", "사러"],
+                                answer: "사서",
+                                explanation: { kz: "사다 + -아서 → 사서.", ru: "사다 + -아서 → 사서.", en: "사다 + -아서 → 사서." }
+                            },
+                            {
+                                q: "여기에 ( ___ ) 잠시만 기다리세요.",
+                                hint: { kz: "Осында отырып сәл күте тұрыңыз. (앉다)", ru: "Присядьте здесь и немного подождите. (앉다)", en: "Sit here and wait a moment. (앉다)" },
+                                options: ["앉아서", "앉어서", "앉고", "앉으면"],
+                                answer: "앉아서",
+                                explanation: { kz: "'앉다' түбірінде 'ㅏ' дауыстысы бар → 앉아서.", ru: "В основе '앉다' гласная 'ㅏ' → 앉아서.", en: "'앉다' has vowel 'ㅏ' → 앉아서." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Түзу барып, оңға бұрылыңыз.", ru: "Идите прямо и поверните направо.", en: "Go straight and turn right.", words: ["똑바로", "가서", "오른쪽으로", "가세요."] },
+                            { kz: "Досыммен кездесіп бірге кино көрдік.", ru: "Встретился с другом и вместе посмотрели кино.", en: "I met my friend and watched a movie together.", words: ["친구를", "만나서", "같이", "영화를 봤어요."] }
+                        ]
+                    },
+                    {
+                        id: "g6_2",
+                        title: "-다가",
+                        meaning: {
+                            kz: "Бір әрекетті істеп жатып, оны тоқтатып басқа әрекетке көшу",
+                            ru: "Прерывание одного действия и переход к другому («делал, а потом...»)",
+                            en: "Shift/interruption of an action ('While doing A, B happened')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• <b>Етістік түбірі + -다가</b> (가다 → 가다가, 공부하다 → 공부하다가).",
+                                "• Екі сөйлемнің бастауышы <b>бір адам</b> болуы шарт!"
+                            ],
+                            ru: [
+                                "• <b>Основа глагола + -다가</b> (가다가, 공부하다가).",
+                                "• Подлежащее в обеих частях должно быть <b>одним и тем же</b>!"
+                            ],
+                            en: [
+                                "• <b>Verb stem + -다가</b> (가다가, 공부하다가).",
+                                "• The subject in both clauses must be the <b>same person</b>!"
+                            ]
+                        },
+                        examples: [
+                            { kr: "학교에 가다가 친구를 만났어요.", kz: "Мектепке бара жатып досымды кездестірдім.", ru: "По дороге в школу встретил друга.", en: "I ran into my friend while going to school." },
+                            { kr: "공부를 하다가 잠이 들었어요.", kz: "Сабақ оқып отырып ұйықтап кеттім.", ru: "Занимался учёбой и уснул.", en: "I fell asleep while studying." },
+                            { kr: "버스를 타고 가다가 지하철로 갈아탔어요.", kz: "Автобуспен бара жатып метроға ауысып міндім.", ru: "Ехал на автобусе, а потом пересел на метро.", en: "I was riding the bus and then transferred to the subway." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "텔레비전을 보( ___ ) 잤어요.",
+                                hint: { kz: "Теледидар көріп жатып ұйықтап қалдым. (보다)", ru: "Смотрел телевизор и уснул. (보다)", en: "I fell asleep while watching TV. (보다)" },
+                                options: ["다가", "아서", "으려고", "면서"],
+                                answer: "다가",
+                                explanation: { kz: "Бір әрекетті істеп жатып басқа күйге ауысқанда -다가 қолданылады.", ru: "При смене действия/состояния используется -다가.", en: "-다가 is used when an action shifts into another state." }
+                            },
+                            {
+                                q: "길을 건너( ___ ) 넘어졌어요.",
+                                hint: { kz: "Жолдан өтіп бара жатып құлап қалдым. (건너다)", ru: "Переходил дорогу и упал. (건너다)", en: "I fell down while crossing the street. (건너다)" },
+                                options: ["다가", "어서", "기 때문에", "거나"],
+                                answer: "다가",
+                                explanation: { kz: "Жолдан өту процесі кезінде болған оқиға: 건너다가.", ru: "Событие в процессе перехода дороги: 건너다가.", en: "Happened mid-action: 건너다가." }
+                            },
+                            {
+                                q: "운전을 하( ___ ) 전화를 받으면 안 돼요.",
+                                hint: { kz: "Көлік жүргізіп келе жатып телефон көтеруге болмайды.", ru: "Нельзя отвечать на звонки за рулём.", en: "You must not answer the phone while driving." },
+                                options: ["다가", "아서", "은", "을"],
+                                answer: "다가",
+                                explanation: { kz: "운전을 하다가 — көлік жүргізіп келе жатып.", ru: "운전을 하다가 — во время вождения.", en: "운전을 하다가 — while driving." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Мектепке бара жатып досымды кездестірдім.", ru: "По дороге в школу встретил друга.", en: "I met a friend on my way to school.", words: ["학교에", "가다가", "친구를", "만났어요."] },
+                            { kz: "Сабақ оқып отырып ұйықтап кеттім.", ru: "Занимался и уснул.", en: "I fell asleep while studying.", words: ["공부를", "하다가", "잠이", "들었어요."] }
+                        ]
+                    },
+                    {
+                        id: "g6_3",
+                        title: "-(으)ㄴ/는지 알다/모르다 & 서수사",
+                        meaning: {
+                            kz: "Белгілі бір ақпаратты білу/білмеу және реттік сан есімдер (бірінші, екінші...)",
+                            ru: "Знание/незнание информации и порядковые числительные (первый, второй...)",
+                            en: "Knowing/not knowing info & Ordinal numbers (first, second...)"
+                        },
+                        formulas: {
+                            kz: [
+                                "• <b>Етістік / 있다 / 없다</b> → <b>-는지 알다/모르다</b> (어디에 있는지 알아요?).",
+                                "• <b>Сын есім</b> → <b>-(으)ㄴ지 알다/모르다</b> (얼마나 먼지 몰라요).",
+                                "• <b>Реттік сандар</b>: 첫 번째 (1-ші), 두 번째 (2-ші), 세 번째 (3-ші)."
+                            ],
+                            ru: [
+                                "• <b>Глагол / 있다 / 없다</b> → <b>-는지 알다/모르다</b> (어디에 있는지 알아요?).",
+                                "• <b>Прилагательное</b> → <b>-(으)ㄴ지 알다/모르다</b> (얼마나 먼지 몰라요).",
+                                "• <b>Порядковые числа</b>: 첫 번째 (1-й), 두 번째 (2-й), 세 번째 (3-й)."
+                            ],
+                            en: [
+                                "• <b>Verb / 있다 / 없다</b> → <b>-는지 알다/모르다</b> (어디에 있는지 알아요?).",
+                                "• <b>Adjective</b> → <b>-(으)ㄴ지 알다/모르다</b> (얼마나 먼지 몰라요).",
+                                "• <b>Ordinal numbers</b>: 첫 번째 (1st), 두 번째 (2nd), 세 번째 (3rd)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "우체국이 어디에 있는지 아세요?", kz: "Поштаның қай жерде екенін білесіз бе?", ru: "Вы знаете, где находится почта?", en: "Do you know where the post office is?" },
+                            { kr: "이 버스가 시청에 가는지 몰라요.", kz: "Бұл автобустың әкімдікке баратын-бармайтынын білмеймін.", ru: "Я не знаю, идёт ли этот автобус к мэрии.", en: "I don't know if this bus goes to City Hall." },
+                            { kr: "두 번째 사거리에서 왼쪽으로 가세요.", kz: "Екінші қиылыстан солға бұрылыңыз.", ru: "На втором перекрёстке поверните налево.", en: "Turn left at the second intersection." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "한국은행이 어디에 있( ___ ) 아세요?",
+                                hint: { kz: "Корея банкі қай жерде орналасқанын білесіз бе? (있다)", ru: "Вы знаете, где находится Банк Кореи? (있다)", en: "Do you know where the Bank of Korea is? (있다)" },
+                                options: ["는지", "은지", "ㄴ지", "인지"],
+                                answer: "는지",
+                                explanation: { kz: "있다 сөзіне -는지 жалғанады: 있는지 아세요?", ru: "К 있다 присоединяется -는지: 있는지 아세요?", en: "있다 takes -는지: 있는지 아세요?" }
+                            },
+                            {
+                                q: "집에서 학교까지 얼마나 걸리( ___ ) 몰라요.",
+                                hint: { kz: "Үйден мектепке дейін қанша уақыт кететінін білмеймін. (걸리다)", ru: "Не знаю, сколько времени занимает дорога от дома до школы. (걸리다)", en: "I don't know how long it takes from home to school. (걸리다)" },
+                                options: ["는지", "은지", "ㄴ지", "을지"],
+                                answer: "는지",
+                                explanation: { kz: "걸리다 етістігіне -는지 жалғанады.", ru: "К глаголу 걸리다 присоединяется -는지.", en: "Verb 걸리다 takes -는지." }
+                            },
+                            {
+                                q: "사거리에서 ( ___ ) 골목으로 들어가세요.",
+                                hint: { kz: "Қиылыстан бірінші бұрылысқа кіріңіз.", ru: "На перекрёстке сверните в первый переулок.", en: "Enter the first alley at the intersection." },
+                                options: ["첫 번째", "하나 번째", "일 번째", "한째"],
+                                answer: "첫 번째",
+                                explanation: { kz: "Реттік сан: 1-ші = 첫 번째.", ru: "Порядковое числительное: 1-й = 첫 번째.", en: "Ordinal number: 1st = 첫 번째." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Поштаның қай жерде екенін білесіз бе?", ru: "Вы знаете, где находится почта?", en: "Do you know where the post office is?", words: ["우체국이", "어디에", "있는지", "아세요?"] },
+                            { kz: "Екінші қиылыстан солға бұрылыңыз.", ru: "На втором перекрёстке поверните налево.", en: "Turn left at the second intersection.", words: ["두 번째", "사거리에서", "왼쪽으로", "가세요."] }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { kr: "똑바로 가다 / 직진하다", kz: "Түзу жүру", ru: "Идти прямо", en: "To go straight" },
+                    { kr: "오른쪽으로 가다 (돌다)", kz: "Оңға жүру (бұрылу)", ru: "Повернуть направо", en: "To turn right" },
+                    { kr: "왼쪽으로 가다 (돌다)", kz: "Солға жүру (бұрылу)", ru: "Повернуть налево", en: "To turn left" },
+                    { kr: "사거리", kz: "Төрт жолдың қиылысы", ru: "Перекрёсток", en: "Four-way intersection" },
+                    { kr: "횡단보도", kz: "Жаяу жүргіншілер өткелі", ru: "Пешеходный переход", en: "Crosswalk" },
+                    { kr: "육교 / 지하도", kz: "Жер үсті көпірі / Жер асты өткелі", ru: "Надземный переход / Подземный переход", en: "Overpass / Underpass" },
+                    { kr: "건너가다", kz: "Кесіп өту (арғы бетке өту)", ru: "Переходить (дорогу)", en: "To cross over" },
+                    { kr: "지나가다", kz: "Жанынан өтіп кету", ru: "Проходить мимо", en: "To pass by" },
+                    { kr: "골목", kz: "Тар көше / Бұрылыс", ru: "Переулок", en: "Alley" },
+                    { kr: "갈아타다 / 환승하다", kz: "Көлік ауыстырып міну", ru: "Делать пересадку", en: "To transfer (transport)" },
+                    { kr: "내리다 / 타다", kz: "Түсу / Отыру (көлікке)", ru: "Выходить / Садиться (в транспорт)", en: "To get off / Get on" },
+                    { kr: "정류장 / 지하철역", kz: "Аялдама / Метро станциясы", ru: "Остановка / Станция метро", en: "Bus stop / Subway station" },
+                    { kr: "출구 / 입구", kz: "Шығу есігі / Кіру есігі", ru: "Выход / Вход", en: "Exit / Entrance" },
+                    { kr: "첫 번째 / 두 번째", kz: "Бірінші / Екінші", ru: "Первый / Второй", en: "First / Second" },
+                    { kr: "길이 막히다", kz: "Жол кептелу (пробка)", ru: "Пробка на дороге", en: "Traffic jam" }
+                ]
+            },
+            {
+                id: 7,
+                krTitle: "실수",
+                title: { kz: "Қателіктер (실수)", ru: "Ошибки (실수)", en: "Mistakes (실수)" },
+                desc: {
+                    kz: "Ниет білдіру, уәде беру/шешім қабылдау және тәжірибе туралы айту.",
+                    ru: "Выражение намерения, обещание/решение и рассказ об опыте.",
+                    en: "Expressing intention, promises/decisions, and past experiences."
+                },
+                grammars: [
+                    {
+                        id: "g7_1",
+                        title: "-(으)려고",
+                        meaning: {
+                            kz: "Іс-әрекеттің мақсаты мен ниетін білдіру («...мақшы болып», «...үшін»)",
+                            ru: "Цель или намерение действия («чтобы...», «с намерением...»)",
+                            en: "Intention or purpose ('In order to...', 'Intending to...')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Дауысты дыбыс немесе <b>ㄹ</b> → <b>-려고</b> (사다 → 사려고, 만들다 → 만들려고).",
+                                "• Дауыссыз дыбыс → <b>-으려고</b> (먹다 → 먹으려고)."
+                            ],
+                            ru: [
+                                "• Гласная или <b>ㄹ</b> → <b>-려고</b> (사려고, 만들려고).",
+                                "• Согласная → <b>-으려고</b> (먹으려고)."
+                            ],
+                            en: [
+                                "• Vowel or <b>ㄹ</b> → <b>-려고</b> (사려고, 만들려고).",
+                                "• Consonant → <b>-으려고</b> (먹으려고)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "한국 회사에 취직하려고 한국어를 배워요.", kz: "Корей компаниясына жұмысқа тұру үшін корей тілін үйренемін.", ru: "Учу корейский, чтобы устроиться в корейскую компанию.", en: "I'm learning Korean to get a job at a Korean company." },
+                            { kr: "친구에게 선물하려고 꽃을 샀어요.", kz: "Досыма сыйлау үшін гүл сатып алдым.", ru: "Купил цветы, чтобы подарить другу.", en: "I bought flowers to give to my friend." },
+                            { kr: "일찍 일어나려고 알람을 맞췄어요.", kz: "Ерте тұру үшін оятқыш қойдым.", ru: "Поставил будильник, чтобы рано встать.", en: "I set an alarm in order to wake up early." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "한국 음식을 만들( ___ ) 재료를 샀어요.",
+                                hint: { kz: "Корей тағамын жасау үшін азық-түлік сатып алдым. (만들다)", ru: "Купил продукты, чтобы приготовить корейскую еду. (만들다)", en: "I bought ingredients to make Korean food. (만들다)" },
+                                options: ["려고", "으려고", "다가", "아서"],
+                                answer: "려고",
+                                explanation: { kz: "'만들다' түбірі 'ㄹ' дауыссызына аяқталады → 만들려고.", ru: "Основа '만들다' оканчивается на 'ㄹ' → 만들려고.", en: "'만들다' ends in 'ㄹ' → 만들려고." }
+                            },
+                            {
+                                q: "사진을 찍( ___ ) 카메라를 가져왔어요.",
+                                hint: { kz: "Суретке түсіру үшін фотоаппарат алып келдім. (찍다)", ru: "Принёс фотоаппарат, чтобы сделать фото. (찍다)", en: "I brought a camera to take pictures. (찍다)" },
+                                options: ["으려고", "려고", "으면서", "은"],
+                                answer: "으려고",
+                                explanation: { kz: "'찍다' дауыссыз дыбысқа аяқталады → 찍으려고.", ru: "'찍다' оканчивается на согласную → 찍으려고.", en: "'찍다' ends in a consonant → 찍으려고." }
+                            },
+                            {
+                                q: "기차를 타( ___ ) 급하게 뛰었어요.",
+                                hint: { kz: "Пойызға отыру үшін асығыс жүгірдім. (타다)", ru: "Спешно бежал, чтобы успеть на поезд. (타다)", en: "I ran hurriedly to catch the train. (타다)" },
+                                options: ["려고", "으려고", "다가", "니까"],
+                                answer: "려고",
+                                explanation: { kz: "타다 + -려고 → 타려고.", ru: "타다 + -려고 → 타려고.", en: "타다 + -려고 → 타려고." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Корей компаниясына жұмысқа тұру үшін корей тілін үйренемін.", ru: "Учу корейский, чтобы устроиться в корейскую компанию.", en: "I learn Korean to get a job at a Korean company.", words: ["한국", "회사에", "취직하려고", "한국어를", "배워요."] },
+                            { kz: "Досыма сыйлау үшін гүл сатып алдым.", ru: "Купил цветы, чтобы подарить другу.", en: "I bought flowers to give to my friend.", words: ["친구에게", "선물하려고", "꽃을", "샀어요."] }
+                        ]
+                    },
+                    {
+                        id: "g7_2",
+                        title: "-(으)ㄹ게요",
+                        meaning: {
+                            kz: "Сөйлеушінің тыңдаушыға берген уәдесі немесе ниеті («...айын», «...емін»)",
+                            ru: "Обещание или намерение говорящего («я сделаю...», «обещаю...»)",
+                            en: "Speaker's promise or willingness ('I will...', 'I promise to...')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Дауысты дыбыс немесе <b>ㄹ</b> → <b>-ㄹ게요</b> (가다 → 갈게요, 만들다 → 만들게요).",
+                                "• Дауыссыз дыбыс → <b>-을게요</b> (먹다 → 먹을게요)."
+                            ],
+                            ru: [
+                                "• Гласная или <b>ㄹ</b> → <b>-ㄹ게요</b> (갈게요, 만들게요).",
+                                "• Согласная → <b>-을게요</b> (먹을게요)."
+                            ],
+                            en: [
+                                "• Vowel or <b>ㄹ</b> → <b>-ㄹ게요</b> (갈게요, 만들게요).",
+                                "• Consonant → <b>-을게요</b> (먹을게요)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "다음부터는 늦지 않을게요.", kz: "Келесі жолы кешікпеймін (уәде беремін).", ru: "В следующий раз не опоздаю (обещаю).", en: "I won't be late next time (I promise)." },
+                            { kr: "제가 먼저 연락할게요.", kz: "Мен бірінші болып хабарласамын.", ru: "Я свяжусь первым.", en: "I will contact you first." },
+                            { kr: "지금 바로 청소할게요.", kz: "Қазір бірден тазалаймын.", ru: "Я сейчас же уберусь.", en: "I will clean up right now." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "죄송합니다. 다음부터는 조심( ___ ).",
+                                hint: { kz: "Кешіріңіз. Келесі жолы абай боламын. (조심하다)", ru: "Извините. В следующий раз буду осторожен. (조심하다)", en: "I'm sorry. I will be careful next time. (조심하다)" },
+                                options: ["할게요", "을게요", "할까요", "하세요"],
+                                answer: "할게요",
+                                explanation: { kz: "Уәде беру мағынасында -ㄹ게요 қолданылады: 조심할게요.", ru: "Для обещания используется -ㄹ게요: 조심할게요.", en: "-ㄹ게요 is used for promises: 조심할게요." }
+                            },
+                            {
+                                q: "잠시만 기다리세요. 제가 문 좀 열( ___ ).",
+                                hint: { kz: "Сәл күте тұрыңыз. Мен есікті ашайын. (열다)", ru: "Подождите немного. Я открою дверь. (열다)", en: "Please wait a moment. I'll open the door. (열다)" },
+                                options: ["게요", "을게요", "ㄹ게요", "까요"],
+                                answer: "게요",
+                                explanation: { kz: "'열다' түбірі 'ㄹ'-ға аяқталғандықтан 열게요 болады.", ru: "Основа '열다' оканчивается на 'ㄹ' → 열게요.", en: "'열다' ends in 'ㄹ' → 열게요." }
+                            },
+                            {
+                                q: "이 책은 제가 내일까지 다 읽( ___ ).",
+                                hint: { kz: "Мына кітапты мен ертеңге дейін оқып бітіремін. (읽다)", ru: "Я дочитаю эту книгу до завтра. (읽다)", en: "I will finish reading this book by tomorrow. (읽다)" },
+                                options: ["을게요", "ㄹ게요", "게요", "을까요"],
+                                answer: "을게요",
+                                explanation: { kz: "'읽다' дауыссызға аяқталады → 읽을게요.", ru: "'읽다' оканчивается на согласную → 읽을게요.", en: "'읽다' ends in a consonant → 읽을게요." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Келесі жолы кешікпеймін.", ru: "В следующий раз не опоздаю.", en: "I won't be late next time.", words: ["다음부터는", "늦지", "않을게요."] },
+                            { kz: "Мен бірінші болып хабарласамын.", ru: "Я свяжусь первым.", en: "I will contact you first.", words: ["제가", "먼저", "연락할게요."] }
+                        ]
+                    },
+                    {
+                        id: "g7_3",
+                        title: "-(으)ㄴ 적이 있다/없다",
+                        meaning: {
+                            kz: "Өткен өмірлік тәжірибе туралы айту («...ған/ген кезім бар / жоқ»)",
+                            ru: "Рассказ о жизненном опыте («бывало, что...», «никогда не...»)",
+                            en: "Talking about past experiences ('Have / Have never done...')"
+                        },
+                        formulas: {
+                            kz: [
+                                "• Дауысты дыбыс немесе <b>ㄹ</b> → <b>-ㄴ 적이 있다/없다</b> (간 적이 있어요).",
+                                "• Дауыссыз дыбыс → <b>-은 적이 있다/없다</b> (먹은 적이 없어요)."
+                            ],
+                            ru: [
+                                "• Гласная или <b>ㄹ</b> → <b>-ㄴ 적이 있다/없다</b> (간 적이 있어요).",
+                                "• Согласная → <b>-은 적이 있다/없다</b> (먹은 적이 없어요)."
+                            ],
+                            en: [
+                                "• Vowel or <b>ㄹ</b> → <b>-ㄴ 적이 있다/없다</b> (간 적이 있어요).",
+                                "• Consonant → <b>-은 적이 있다/없다</b> (먹은 적이 없어요)."
+                            ]
+                        },
+                        examples: [
+                            { kr: "한국에 가 본 적이 있어요?", kz: "Кореяға барып көрген кезіңіз бар ма?", ru: "Вы когда-нибудь бывали в Корее?", en: "Have you ever been to Korea?" },
+                            { kr: "지하철을 잘못 탄 적이 있어요.", kz: "Метроға қателесіп мініп кеткен кезім бар.", ru: "Бывало, что я садился не на ту ветку метро.", en: "I have gotten on the wrong subway train before." },
+                            { kr: "저는 아직 김치를 만든 적이 없어요.", kz: "Мен әлі кимчи жасап көрген емеспін.", ru: "Я ещё ни разу не готовил кимчи.", en: "I have never made kimchi yet." }
+                        ],
+                        quizzes: [
+                            {
+                                q: "한복을 입( ___ ) 있어요?",
+                                hint: { kz: "Ханбок киіп көрген кезіңіз бар ма? (입다)", ru: "Вы когда-нибудь надевали ханбок? (입다)", en: "Have you ever worn a Hanbok? (입다)" },
+                                options: ["은 적이", "ㄴ 적이", "는 적이", "을 적이"],
+                                answer: "은 적이",
+                                explanation: { kz: "'입다' дауыссыз дыбысқа аяқталады → 은 적이.", ru: "'입다' оканчивается на согласную → 은 적이.", en: "'입다' ends in a consonant → 은 적이." }
+                            },
+                            {
+                                q: "다른 사람 집에 잘못 들어가( ___ ) 있어요.",
+                                hint: { kz: "Басқа біреудің үйіне қателесіп кіріп кеткен кезім бар. (들어가다)", ru: "Бывало, что я по ошибке заходил в чужой дом. (들어가다)", en: "I have accidentally walked into someone else's house before. (들어가다)" },
+                                options: ["ㄴ 적이", "은 적이", "는 적이", "ㄹ 적이"],
+                                answer: "ㄴ 적이",
+                                explanation: { kz: "'들어가다' дауысты дыбысқа аяқталады → 들어간 적이 있어요.", ru: "'들어가다' оканчивается на гласную → 들어간 적이 있어요.", en: "'들어가다' ends in a vowel → 들어간 적이 있어요." }
+                            },
+                            {
+                                q: "저는 아직 비행기를 타( ___ ) 없어요.",
+                                hint: { kz: "Мен әлі ұшаққа мініп көрген жоқпын. (타다)", ru: "Я ещё ни разу не летал на самолёте. (타다)", en: "I have never ridden an airplane yet. (타다)" },
+                                options: ["ㄴ 적이", "은 적이", "는 적이", "을 적이"],
+                                answer: "ㄴ 적이",
+                                explanation: { kz: "타다 + -ㄴ 적이 → 탄 적이 없어요.", ru: "타다 + -ㄴ 적이 → 탄 적이 없어요.", en: "타다 + -ㄴ 적이 → 탄 적이 없어요." }
+                            }
+                        ],
+                        builders: [
+                            { kz: "Метроға қателесіп мініп кеткен кезім бар.", ru: "Бывало, что я по ошибке сел не на то метро.", en: "I have taken the wrong subway before.", words: ["지하철을", "잘못", "탄", "적이", "있어요."] },
+                            { kz: "Кореяға барып көрген кезіңіз бар ма?", ru: "Вы когда-нибудь бывали в Корее?", en: "Have you ever been to Korea?", words: ["한국에", "가 본", "적이", "있어요?"] }
+                        ]
+                    }
+                ],
+                vocab: [
+                    { kr: "실수하다", kz: "Қателесу / Қателік жасау", ru: "Ошибаться / Совершить ошибку", en: "To make a mistake" },
+                    { kr: "잘못 타다", kz: "Қателесіп міну (басқа көлікке)", ru: "Сесть не на тот транспорт", en: "To get on the wrong transport" },
+                    { kr: "잘못 내리다", kz: "Қателесіп түсіп қалу", ru: "Выйти не на той остановке", en: "To get off at the wrong stop" },
+                    { kr: "잘못 걸다", kz: "Қате нөмір теру", ru: "Набрать неправильный номер", en: "To dial the wrong number" },
+                    { kr: "잃어버리다", kz: "Жоғалтып алу", ru: "Потерять", en: "To lose" },
+                    { kr: "잊어버리다 / 깜빡하다", kz: "Ұмытып кету / Естен шығару", ru: "Забыть / Вылетело из головы", en: "To forget / Slip one's mind" },
+                    { kr: "늦잠을 자다", kz: "Ұйықтап қалу (кеш ояну)", ru: "Проспать", en: "To oversleep" },
+                    { kr: "지각하다", kz: "Кешігу (сабаққа/жұмысқа)", ru: "Опоздать", en: "To be late" },
+                    { kr: "미끄러지다 / 넘어지다", kz: "Тайып кету / Құлап қалу", ru: "Поскользнуться / Упасть", en: "To slip / Fall down" },
+                    { kr: "쏟다 / 깨뜨리다", kz: "Төгіп алу / Сындырып алу", ru: "Пролить / Разбить", en: "To spill / Break" },
+                    { kr: "사과하다", kz: "Кешірім сұрау", ru: "Извиняться", en: "To apologize" },
+                    { kr: "용서하다", kz: "Кешіру", ru: "Прощать", en: "To forgive" },
+                    { kr: "변명하다", kz: "Ақталу (сылтау айту)", ru: "Оправдываться", en: "To make an excuse" },
+                    { kr: "이해하다", kz: "Түсіну", ru: "Понимать", en: "To understand" },
+                    { kr: "조심하다", kz: "Абай болу / Сақтану", ru: "Быть осторожным", en: "To be careful" }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 3. ҚОСЫМША КҮЙІ (STATE MANAGEMENT)
+        // =========================================================================
+        let state = {
+            lang: 'kz', // 'kz' | 'ru' | 'en'
+            darkMode: false,
+            currentUnitIndex: 0,
+            currentGrammarIndex: 0,
+            mode: 'grammar', // 'grammar' | 'vocab'
+            grammarGameType: 'quiz', // 'quiz' | 'builder'
+            currentQuestionIndex: 0,
+            vocabMode: 'flashcards', // 'flashcards' | 'match' | 'test' | 'list'
+            shuffledVocab: [], // Араласқан сөздік тізімі
+            flashcardIndex: 0,
+            isFlipped: false,
+            xp: 0,
+            streak: 0,
+            soundEnabled: true,
+            completedGrammars: new Set(),
+            learnedWords: new Set(),
+            builderSelected: [],
+            matchSelected: null,
+            matchedPairs: new Set(),
+            vocabTestIndex: 0
+        };
+
+        let currentGrammar = courseData[0].grammars[0];
+
+        // =========================================================================
+        // 4. АРАЛАСТЫРУ (SHUFFLE), ТІЛ ЖӘНЕ ТЕМА БАСҚАРУ
+        // =========================================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function prepareShuffledVocab() {
+            const unit = courseData[state.currentUnitIndex];
+            state.shuffledVocab = shuffleArray(unit.vocab);
+            state.flashcardIndex = 0;
+            state.vocabTestIndex = 0;
+            state.isFlipped = false;
+        }
+
+        function setLanguage(langCode) {
+            playSound('click');
+            state.lang = langCode;
+
+            ['kz', 'ru', 'en'].forEach(code => {
+                const btn = document.getElementById(`lang-${code}`);
+                if (code === langCode) {
+                    btn.className = "px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm";
+                } else {
+                    btn.className = "px-2 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+                }
+            });
+
+            updateAll();
+        }
+
+        function toggleTheme() {
+            playSound('click');
+            state.darkMode = !state.darkMode;
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            const t = uiTranslations[state.lang];
+
+            if (state.darkMode) {
+                html.classList.add('dark');
+                icon.setAttribute('data-lucide', 'sun');
+                showToast(t.darkModeOn);
+            } else {
+                html.classList.remove('dark');
+                icon.setAttribute('data-lucide', 'moon');
+                showToast(t.lightModeOn);
+            }
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 5. ДЫБЫС ЭФФЕКТІЛЕРІ (TONE.JS) & TTS (КОРЕЙШЕ ОҚУ)
+        // =========================================================================
+        let synth = null;
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+            try {
+                initAudio();
+                if (!synth) return;
+                if (Tone.context.state !== 'running') Tone.start();
+
+                if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "16n");
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["E3", "Eb3"], "8n");
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease("C6", "32n");
+                }
+            } catch (e) {
+                console.log("Audio fallback");
+            }
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const t = uiTranslations[state.lang];
+            icon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+            lucide.createIcons();
+            showToast(state.soundEnabled ? t.soundOn : t.soundOff);
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ko-KR';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // =========================================================================
+        // 6. UI ЖАҢАРТУ ЖӘНЕ БАСҚАРУ
+        // =========================================================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2200);
+        }
+
+        function addXP(points) {
+            state.xp += points;
+            state.streak += 1;
+            document.getElementById('xp-count').innerText = state.xp;
+            document.getElementById('streak-count').innerText = state.streak;
+            showToast(`+${points} XP!`);
+        }
+
+        function resetStreak() {
+            state.streak = 0;
+            document.getElementById('streak-count').innerText = 0;
+        }
+
+        function renderUnitTabs() {
+            const container = document.getElementById('unit-tabs');
+            container.innerHTML = courseData.map((unit, idx) => {
+                const isActive = idx === state.currentUnitIndex;
+                return `
+                    <button onclick="selectUnit(${idx})" 
+                        class="flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border ${
+                            isActive 
+                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-200 dark:shadow-none' 
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'
+                        }">
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">0${unit.id}</span>
+                        <span class="kr-text">${unit.krTitle}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectUnit(idx) {
+            playSound('click');
+            state.currentUnitIndex = idx;
+            state.currentGrammarIndex = 0;
+            state.currentQuestionIndex = 0;
+            prepareShuffledVocab();
+            initMatchGame();
+            updateAll();
+        }
+
+        function switchMode(newMode) {
+            playSound('click');
+            state.mode = newMode;
+            const btnGram = document.getElementById('btn-mode-grammar');
+            const btnVocab = document.getElementById('btn-mode-vocab');
+            const secGram = document.getElementById('section-grammar');
+            const secVocab = document.getElementById('section-vocab');
+
+            if (newMode === 'grammar') {
+                btnGram.className = "flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300";
+                btnVocab.className = "flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+                secGram.classList.remove('hidden');
+                secVocab.classList.add('hidden');
+                renderGrammarSection();
+            } else {
+                btnVocab.className = "flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-300";
+                btnGram.className = "flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+                secVocab.classList.remove('hidden');
+                secGram.classList.add('hidden');
+                if (state.shuffledVocab.length === 0) prepareShuffledVocab();
+                renderVocabSection();
+            }
+            lucide.createIcons();
+        }
+
+        function updateAll() {
+            const unit = courseData[state.currentUnitIndex];
+            const lang = state.lang;
+            const t = uiTranslations[lang];
+
+            // Static UI Labels
+            document.getElementById('ui-app-title').innerText = t.appTitle;
+            document.getElementById('ui-app-subtitle').innerText = t.appSubtitle;
+            document.getElementById('ui-streak-label').innerText = t.streakLabel;
+            document.getElementById('ui-select-unit').innerText = t.selectUnit;
+            document.getElementById('ui-mode-grammar').innerText = t.modeGrammar;
+            document.getElementById('ui-mode-vocab').innerText = t.modeVocab;
+            document.getElementById('ui-rule-badge').innerText = t.ruleBadge;
+            document.getElementById('ui-formula-label').innerText = t.formulaLabel;
+            document.getElementById('ui-examples-label').innerText = t.examplesLabel;
+            document.getElementById('ui-grammar-tip').innerText = t.grammarTip;
+            document.getElementById('gtab-quiz').innerText = t.gtabQuiz;
+            document.getElementById('gtab-builder').innerText = t.gtabBuilder;
+            document.getElementById('ui-btn-next').innerText = t.btnNext;
+            document.getElementById('ui-vmode-flash').innerText = t.vmodeFlash;
+            document.getElementById('ui-vmode-match').innerText = t.vmodeMatch;
+            document.getElementById('ui-vmode-test').innerText = t.vmodeTest;
+            document.getElementById('ui-vmode-list').innerText = t.vmodeList;
+            document.getElementById('ui-learned-label').innerText = t.learnedLabel;
+
+            // Unit Header
+            const badgeText = lang === 'en' ? `${t.lessonPrefix}0${unit.id}` : `0${unit.id}${t.lessonPrefix}`;
+            document.getElementById('unit-badge').innerText = badgeText;
+            document.getElementById('unit-kr-title').innerText = unit.krTitle;
+            document.getElementById('unit-title').innerText = unit.title[lang];
+            document.getElementById('unit-desc').innerText = unit.desc[lang];
+
+            // Calculate progress
+            const totalItems = unit.grammars.length + unit.vocab.length;
+            let doneCount = 0;
+            unit.grammars.forEach(g => { if (state.completedGrammars.has(g.id)) doneCount++; });
+            unit.vocab.forEach(v => { if (state.learnedWords.has(v.kr)) doneCount++; });
+            const pct = Math.round((doneCount / totalItems) * 100);
+            document.getElementById('unit-progress-text').innerText = `${pct}% ${t.mastered}`;
+
+            renderUnitTabs();
+            if (state.mode === 'grammar') {
+                renderGrammarSection();
+            } else {
+                renderVocabSection();
+            }
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 7. ГРАММАТИКА БӨЛІМІ ЖӘНЕ ОЙЫНЫ
+        // =========================================================================
+        function renderGrammarSection() {
+            const unit = courseData[state.currentUnitIndex];
+            const lang = state.lang;
+            currentGrammar = unit.grammars[state.currentGrammarIndex];
+
+            // Grammar Pills
+            const pillsContainer = document.getElementById('grammar-pills');
+            pillsContainer.innerHTML = unit.grammars.map((g, idx) => {
+                const isSelected = idx === state.currentGrammarIndex;
+                const isDone = state.completedGrammars.has(g.id);
+                return `
+                    <button onclick="selectGrammar(${idx})" 
+                        class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border ${
+                            isSelected 
+                            ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700 shadow-sm' 
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        }">
+                        <span class="kr-text">${g.title}</span>
+                        ${isDone ? '<i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            // Left Card: Rule & Examples
+            document.getElementById('gram-title').innerText = currentGrammar.title;
+            document.getElementById('gram-meaning').innerText = currentGrammar.meaning[lang];
+            document.getElementById('gram-formula').innerHTML = currentGrammar.formulas[lang].map(f => `<div>${f}</div>`).join('');
+            
+            document.getElementById('gram-examples').innerHTML = currentGrammar.examples.map(ex => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/40 border border-slate-100 dark:border-slate-800 transition flex items-start justify-between gap-2">
+                    <div>
+                        <div class="font-bold text-slate-800 dark:text-slate-100 text-sm kr-text">${ex.kr}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${ex[lang]}</div>
+                    </div>
+                    <button onclick="speakText('${ex.kr.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-white dark:hover:bg-slate-700 transition flex-shrink-0">
+                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            renderGrammarGame();
+            lucide.createIcons();
+        }
+
+        function selectGrammar(idx) {
+            playSound('click');
+            state.currentGrammarIndex = idx;
+            state.currentQuestionIndex = 0;
+            state.builderSelected = [];
+            renderGrammarSection();
+        }
+
+        function setGrammarGameType(type) {
+            playSound('click');
+            state.grammarGameType = type;
+            state.currentQuestionIndex = 0;
+            state.builderSelected = [];
+
+            const btnQuiz = document.getElementById('gtab-quiz');
+            const btnBuilder = document.getElementById('gtab-builder');
+            if (type === 'quiz') {
+                btnQuiz.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition";
+                btnBuilder.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+            } else {
+                btnBuilder.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition";
+                btnQuiz.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+            }
+            renderGrammarGame();
+        }
+
+        function renderGrammarGame() {
+            const arena = document.getElementById('grammar-game-arena');
+            const feedback = document.getElementById('game-feedback');
+            const lang = state.lang;
+            const t = uiTranslations[lang];
+            feedback.classList.add('hidden');
+
+            if (state.grammarGameType === 'quiz') {
+                const questions = currentGrammar.quizzes;
+                const qIdx = state.currentQuestionIndex % questions.length;
+                const qObj = questions[qIdx];
+                document.getElementById('game-q-counter').innerText = `${t.questionWord} ${qIdx + 1} / ${questions.length}`;
+
+                const shuffled = shuffleArray(qObj.options);
+
+                arena.innerHTML = `
+                    <div class="mb-6">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-xs font-semibold mb-3">
+                            ${t.translationHint} ${qObj.hint[lang]}
+                        </span>
+                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-lg sm:text-xl font-bold text-slate-900 dark:text-white kr-text text-center">
+                            ${qObj.q}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quiz-options">
+                        ${shuffled.map(opt => `
+                            <button onclick="checkQuizAnswer(this, '${opt.replace(/'/g, "\\'")}', ${qIdx})" 
+                                class="p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/40 font-bold text-slate-800 dark:text-slate-100 kr-text text-base transition text-center">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                // Sentence Builder Mode
+                const builders = currentGrammar.builders;
+                const bIdx = state.currentQuestionIndex % builders.length;
+                const bObj = builders[bIdx];
+                document.getElementById('game-q-counter').innerText = `${t.sentenceWord} ${bIdx + 1} / ${builders.length}`;
+
+                if (state.builderSelected.length === 0) {
+                    state.builderPool = shuffleArray(bObj.words);
+                }
+
+                arena.innerHTML = `
+                    <div class="mb-4">
+                        <div class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-1">${t.buildPrompt}</div>
+                        <div class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">${bObj[lang]}</div>
+                    </div>
+
+                    <!-- Drop Zone -->
+                    <div id="builder-target" class="min-h-[68px] p-3.5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 border-2 border-dashed border-indigo-200 dark:border-indigo-800 flex flex-wrap gap-2 items-center mb-5">
+                        ${state.builderSelected.length === 0 
+                            ? `<span class="text-xs text-slate-400 dark:text-slate-500 font-medium">${t.buildPlaceholder}</span>` 
+                            : state.builderSelected.map((w, i) => `
+                                <button onclick="removeBuilderWord(${i})" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm kr-text shadow-sm hover:bg-indigo-700 transition">
+                                    ${w}
+                                </button>
+                            `).join('')
+                        }
+                    </div>
+
+                    <!-- Word Bank -->
+                    <div class="flex flex-wrap gap-2.5 justify-center mb-6">
+                        ${state.builderPool.map((w, i) => `
+                            <button onclick="pickBuilderWord(${i})" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 font-bold text-slate-800 dark:text-slate-100 text-sm kr-text shadow-sm transition">
+                                ${w}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex justify-end gap-2">
+                        <button onclick="resetBuilder()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">${t.btnReset}</button>
+                        <button onclick="checkBuilderAnswer()" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition shadow-sm">${t.btnCheck}</button>
+                    </div>
+                `;
+            }
+        }
+
+        function checkQuizAnswer(btn, selected, qIdx) {
+            const buttons = document.querySelectorAll('#quiz-options button');
+            buttons.forEach(b => b.disabled = true);
+
+            const qObj = currentGrammar.quizzes[qIdx];
+            const correct = qObj.answer;
+            const explanation = qObj.explanation[state.lang];
+            const t = uiTranslations[state.lang];
+
+            const feedback = document.getElementById('game-feedback');
+            const fIcon = document.getElementById('feedback-icon');
+            const fTitle = document.getElementById('feedback-title');
+            const fDesc = document.getElementById('feedback-desc');
+
+            feedback.className = "mt-4 p-4 rounded-2xl text-sm font-medium flex items-center justify-between gap-3 border";
+
+            if (selected === correct) {
+                playSound('correct');
+                btn.classList.remove('border-slate-200', 'dark:border-slate-700');
+                btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-800', 'dark:text-emerald-300');
+                feedback.classList.add('bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-900', 'dark:text-emerald-200', 'border-emerald-200', 'dark:border-emerald-800');
+                fIcon.className = "w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0";
+                fIcon.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i>';
+                fTitle.innerText = t.correctTitle;
+                fDesc.innerText = explanation;
+                addXP(15);
+                state.completedGrammars.add(currentGrammar.id);
+                speakText(correct);
+            } else {
+                playSound('wrong');
+                btn.classList.remove('border-slate-200', 'dark:border-slate-700');
+                btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-800', 'dark:text-rose-300', 'animate-shake');
+                feedback.classList.add('bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-900', 'dark:text-rose-200', 'border-rose-200', 'dark:border-rose-800');
+                fIcon.className = "w-8 h-8 rounded-full bg-rose-500 text-white flex items-center justify-center flex-shrink-0";
+                fIcon.innerHTML = '<i data-lucide="x" class="w-5 h-5"></i>';
+                fTitle.innerText = `${t.wrongTitle} ${correct}`;
+                fDesc.innerText = explanation;
+                resetStreak();
+            }
+            lucide.createIcons();
+        }
+
+        function pickBuilderWord(poolIdx) {
+            playSound('click');
+            const word = state.builderPool.splice(poolIdx, 1)[0];
+            state.builderSelected.push(word);
+            renderGrammarGame();
+        }
+
+        function removeBuilderWord(selIdx) {
+            playSound('click');
+            const word = state.builderSelected.splice(selIdx, 1)[0];
+            state.builderPool.push(word);
+            renderGrammarGame();
+        }
+
+        function resetBuilder() {
+            state.builderSelected = [];
+            renderGrammarGame();
+        }
+
+        function checkBuilderAnswer() {
+            const builders = currentGrammar.builders;
+            const bObj = builders[state.currentQuestionIndex % builders.length];
+            const userSentence = state.builderSelected.join(' ');
+            const correctSentence = bObj.words.join(' ');
+            const t = uiTranslations[state.lang];
+
+            const feedback = document.getElementById('game-feedback');
+            const fIcon = document.getElementById('feedback-icon');
+            const fTitle = document.getElementById('feedback-title');
+            const fDesc = document.getElementById('feedback-desc');
+
+            feedback.className = "mt-4 p-4 rounded-2xl text-sm font-medium flex items-center justify-between gap-3 border";
+
+            if (userSentence === correctSentence) {
+                playSound('correct');
+                feedback.classList.add('bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-900', 'dark:text-emerald-200', 'border-emerald-200', 'dark:border-emerald-800');
+                fIcon.className = "w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0";
+                fIcon.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i>';
+                fTitle.innerText = t.builderCorrect;
+                fDesc.innerText = correctSentence;
+                addXP(20);
+                state.completedGrammars.add(currentGrammar.id);
+                speakText(correctSentence);
+            } else {
+                playSound('wrong');
+                feedback.classList.add('bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-900', 'dark:text-rose-200', 'border-rose-200', 'dark:border-rose-800');
+                fIcon.className = "w-8 h-8 rounded-full bg-rose-500 text-white flex items-center justify-center flex-shrink-0";
+                fIcon.innerHTML = '<i data-lucide="x" class="w-5 h-5"></i>';
+                fTitle.innerText = t.builderWrong;
+                fDesc.innerText = `${t.correctVariant} ${correctSentence}`;
+                resetStreak();
+            }
+            lucide.createIcons();
+        }
+
+        function nextGrammarQuestion() {
+            playSound('click');
+            state.currentQuestionIndex++;
+            state.builderSelected = [];
+            updateAll();
+        }
+
+        // =========================================================================
+        // 8. ЛЕКСИКА БӨЛІМІ (QUIZLET РЕЖИМДЕРІ - АРАЛАСҚАН СӨЗДЕР)
+        // =========================================================================
+        function setVocabMode(mode) {
+            playSound('click');
+            state.vocabMode = mode;
+            const modes = ['flashcards', 'match', 'test', 'list'];
+            modes.forEach(m => {
+                const btn = document.getElementById(`vmode-${m}`);
+                if (m === mode) {
+                    btn.className = "flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-white shadow-sm transition";
+                } else {
+                    btn.className = "flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+                }
+            });
+            if (mode === 'match') initMatchGame();
+            if (mode === 'flashcards' || mode === 'test') prepareShuffledVocab();
+            renderVocabSection();
+        }
+
+        function reshuffleVocabNow() {
+            playSound('click');
+            prepareShuffledVocab();
+            renderVocabSection();
+        }
+
+        function renderVocabSection() {
+            const unit = courseData[state.currentUnitIndex];
+            const originalList = unit.vocab;
+            if (state.shuffledVocab.length !== originalList.length) {
+                prepareShuffledVocab();
+            }
+            const activeList = state.shuffledVocab;
+            const arena = document.getElementById('vocab-arena');
+            const lang = state.lang;
+            const t = uiTranslations[lang];
+
+            // Update learned count badge
+            const learnedInUnit = originalList.filter(v => state.learnedWords.has(v.kr)).length;
+            document.getElementById('learned-words-badge').innerText = `${learnedInUnit} / ${originalList.length}`;
+
+            if (state.vocabMode === 'flashcards') {
+                const card = activeList[state.flashcardIndex % activeList.length];
+                const isLearned = state.learnedWords.has(card.kr);
+
+                arena.innerHTML = `
+                    <div class="max-w-xl mx-auto flex flex-col items-center">
+                        <div class="w-full flex flex-wrap justify-between items-center gap-2 text-xs font-bold text-slate-400 dark:text-slate-500 mb-3">
+                            <span>${t.cardLabel} ${(state.flashcardIndex % activeList.length) + 1} / ${activeList.length}</span>
+                            <button onclick="reshuffleVocabNow()" class="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400 hover:underline">
+                                <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> ${t.reshuffleBtn}
+                            </button>
+                        </div>
+
+                        <!-- 3D Flip Card -->
+                        <div onclick="flipCard()" class="w-full h-64 sm:h-72 perspective-1000 cursor-pointer select-none mb-6">
+                            <div id="flashcard-inner" class="relative w-full h-full transform-style-3d ${state.isFlipped ? 'rotate-y-180' : ''}">
+                                <!-- Front (Korean) -->
+                                <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl border-2 border-slate-200/90 dark:border-slate-800 shadow-md flex flex-col items-center justify-center p-6 text-center">
+                                    <span class="px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-300 text-xs font-bold mb-4">${t.koFront}</span>
+                                    <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white kr-text mb-4">${card.kr}</div>
+                                    <button onclick="event.stopPropagation(); speakText('${card.kr.replace(/'/g, "\\'")}')" class="p-3 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-slate-600 dark:text-slate-300 hover:text-sky-600 transition">
+                                        <i data-lucide="volume-2" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Back (Translation) -->
+                                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-sky-500 to-indigo-600 text-white rounded-3xl shadow-md flex flex-col items-center justify-center p-6 text-center">
+                                    <span class="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold mb-4">${t.transBack}</span>
+                                    <div class="text-xl sm:text-2xl font-bold leading-snug">${card[lang]}</div>
+                                    <div class="mt-4 text-sm opacity-80 kr-text">${card.kr}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex items-center gap-2 sm:gap-3 w-full justify-between">
+                            <button onclick="prevFlashcard()" class="px-4 sm:px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>${t.btnPrev}</span>
+                            </button>
+
+                            <button onclick="toggleLearnedWord('${card.kr.replace(/'/g, "\\'")}')" class="px-4 sm:px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1.5 transition ${
+                                isLearned 
+                                ? 'bg-emerald-500 text-white shadow-md shadow-emerald-200 dark:shadow-none' 
+                                : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-900/60'
+                            }">
+                                <i data-lucide="${isLearned ? 'check-circle' : 'star'}" class="w-4 h-4"></i>
+                                <span>${isLearned ? t.btnLearned : t.btnMarkLearned}</span>
+                            </button>
+
+                            <button onclick="nextFlashcard()" class="px-4 sm:px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white hover:opacity-90 text-white dark:text-slate-900 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                                <span>${t.btnNext}</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (state.vocabMode === 'match') {
+                renderMatchArena(arena);
+            } else if (state.vocabMode === 'test') {
+                renderVocabTestArena(arena, activeList);
+            } else if (state.vocabMode === 'list') {
+                const shuffledDisplayList = shuffleArray(originalList);
+                arena.innerHTML = `
+                    <div class="mb-3 flex justify-end">
+                        <button onclick="renderVocabSection()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-slate-800 transition">
+                            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> ${t.reshuffleBtn}
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                        ${shuffledDisplayList.map(item => `
+                            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-sky-300 dark:hover:border-sky-700 transition flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-slate-900 dark:text-white text-base kr-text">${item.kr}</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">${item[lang]}</div>
+                                </div>
+                                <button onclick="speakText('${item.kr.replace(/'/g, "\\'")}')" class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-900/50 text-slate-500 dark:text-slate-400 hover:text-sky-600 transition flex-shrink-0">
+                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function flipCard() {
+            playSound('click');
+            state.isFlipped = !state.isFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            if (inner) {
+                inner.classList.toggle('rotate-y-180', state.isFlipped);
+            }
+        }
+
+        function nextFlashcard() {
+            playSound('click');
+            state.flashcardIndex++;
+            // Егер тізім аяқталса, қайта араластырамыз
+            if (state.flashcardIndex >= state.shuffledVocab.length) {
+                prepareShuffledVocab();
+            }
+            state.isFlipped = false;
+            renderVocabSection();
+        }
+
+        function prevFlashcard() {
+            playSound('click');
+            const len = state.shuffledVocab.length;
+            state.flashcardIndex = (state.flashcardIndex - 1 + len) % len;
+            state.isFlipped = false;
+            renderVocabSection();
+        }
+
+        function toggleLearnedWord(krWord) {
+            if (state.learnedWords.has(krWord)) {
+                state.learnedWords.delete(krWord);
+            } else {
+                state.learnedWords.add(krWord);
+                playSound('correct');
+                addXP(5);
+            }
+            updateAll();
+        }
+
+        // --- Quizlet Match Game Logic ---
+        let matchCards = [];
+        function initMatchGame() {
+            const unit = courseData[state.currentUnitIndex];
+            const subset = shuffleArray(unit.vocab).slice(0, 6);
+            state.matchSelected = null;
+            state.matchedPairs = new Set();
+
+            let cards = [];
+            subset.forEach((item, idx) => {
+                cards.push({ id: `kr_${idx}`, pairId: idx, item: item, type: 'kr' });
+                cards.push({ id: `tr_${idx}`, pairId: idx, item: item, type: 'tr' });
+            });
+            matchCards = shuffleArray(cards);
+        }
+
+        function renderMatchArena(arena) {
+            if (matchCards.length === 0) initMatchGame();
+            const lang = state.lang;
+            const t = uiTranslations[lang];
+
+            if (state.matchedPairs.size === matchCards.length / 2) {
+                arena.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 text-center max-w-md mx-auto">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="trophy" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">${t.matchWinTitle}</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">${t.matchWinDesc}</p>
+                        <button onclick="initMatchGame(); renderVocabSection();" class="px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm transition">
+                            ${t.matchPlayAgain}
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            arena.innerHTML = `
+                <div class="mb-3 flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${t.matchPrompt}</span>
+                    <button onclick="initMatchGame(); renderVocabSection();" class="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline">${t.matchRefresh}</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    ${matchCards.map(c => {
+                        const isMatched = state.matchedPairs.has(c.pairId);
+                        const isSelected = state.matchSelected && state.matchSelected.id === c.id;
+                        const displayText = c.type === 'kr' ? c.item.kr : c.item[lang];
+
+                        if (isMatched) {
+                            return `<div class="h-24 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 flex items-center justify-center p-3 text-center text-xs font-bold text-emerald-600 dark:text-emerald-400 opacity-50">✓</div>`;
+                        }
+                        return `
+                            <button onclick="handleMatchClick('${c.id}')" 
+                                class="h-24 rounded-2xl p-3 border-2 transition flex items-center justify-center text-center font-bold ${
+                                    c.type === 'kr' ? 'kr-text text-base' : 'text-xs sm:text-sm'
+                                } ${
+                                    isSelected 
+                                    ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-200 shadow-md scale-[1.02]' 
+                                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-300 dark:hover:border-sky-700 text-slate-800 dark:text-slate-100'
+                                }">
+                                ${displayText}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function handleMatchClick(cardId) {
+            const clicked = matchCards.find(c => c.id === cardId);
+            if (!clicked) return;
+            const t = uiTranslations[state.lang];
+
+            if (clicked.type === 'kr') speakText(clicked.item.kr);
+
+            if (!state.matchSelected) {
+                playSound('click');
+                state.matchSelected = clicked;
+                renderVocabSection();
+                return;
+            }
+
+            if (state.matchSelected.id === clicked.id) {
+                state.matchSelected = null;
+                renderVocabSection();
+                return;
+            }
+
+            if (state.matchSelected.pairId === clicked.pairId) {
+                playSound('correct');
+                state.matchedPairs.add(clicked.pairId);
+                state.matchSelected = null;
+                addXP(10);
+                renderVocabSection();
+            } else {
+                playSound('wrong');
+                state.matchSelected = null;
+                resetStreak();
+                showToast(t.matchMismatch);
+                renderVocabSection();
+            }
+        }
+
+        // --- Quizlet Vocab Test Arena ---
+        function renderVocabTestArena(arena, activeList) {
+            const currentWord = activeList[state.vocabTestIndex % activeList.length];
+            const others = shuffleArray(activeList.filter(v => v.kr !== currentWord.kr)).slice(0, 3);
+            const options = shuffleArray([currentWord, ...others]);
+            const lang = state.lang;
+            const t = uiTranslations[lang];
+
+            arena.innerHTML = `
+                <div class="max-w-xl mx-auto bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-400 dark:text-slate-500 mb-4">
+                        <span>${t.testTitle} • ${(state.vocabTestIndex % activeList.length) + 1} / ${activeList.length}</span>
+                        <button onclick="speakText('${currentWord.kr.replace(/'/g, "\\'")}')" class="text-sky-600 dark:text-sky-400 flex items-center gap-1 hover:underline">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i> ${t.listenBtn}
+                        </button>
+                    </div>
+                    <div class="text-center py-6 bg-slate-50 dark:bg-slate-800/80 rounded-2xl mb-5">
+                        <div class="text-3xl font-extrabold text-slate-900 dark:text-white kr-text">${currentWord.kr}</div>
+                    </div>
+                    <div class="space-y-2.5" id="vtest-options">
+                        ${options.map(opt => `
+                            <button data-kr="${opt.kr.replace(/"/g, '&quot;')}" onclick="checkVocabTest(this, '${opt.kr.replace(/'/g, "\\'")}', '${currentWord.kr.replace(/'/g, "\\'")}')" 
+                                class="w-full p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-sky-400 dark:hover:border-sky-500 hover:bg-sky-50/40 dark:hover:bg-sky-950/40 text-left text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition">
+                                ${opt[lang]}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkVocabTest(btn, selectedKr, correctKr) {
+            const btns = document.querySelectorAll('#vtest-options button');
+            btns.forEach(b => b.disabled = true);
+
+            if (selectedKr === correctKr) {
+                playSound('correct');
+                btn.classList.remove('border-slate-200', 'dark:border-slate-700');
+                btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-800', 'dark:text-emerald-300');
+                state.learnedWords.add(correctKr);
+                addXP(10);
+            } else {
+                playSound('wrong');
+                btn.classList.remove('border-slate-200', 'dark:border-slate-700');
+                btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-800', 'dark:text-rose-300', 'animate-shake');
+                
+                // Дұрыс жауапты жасыл түспен көрсету
+                btns.forEach(b => {
+                    if (b.getAttribute('data-kr') === correctKr) {
+                        b.classList.remove('border-slate-200', 'dark:border-slate-700');
+                        b.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-800', 'dark:text-emerald-300');
+                    }
+                });
+                resetStreak();
+            }
+
+            setTimeout(() => {
+                state.vocabTestIndex++;
+                if (state.vocabTestIndex >= state.shuffledVocab.length) {
+                    prepareShuffledVocab();
+                }
+                updateAll();
+            }, 1300);
+        }
+
+        // =========================================================================
+        // 9. ІСКЕ ҚОСУ (INITIALIZATION)
+        // =========================================================================
+        window.onload = function() {
+            prepareShuffledVocab();
+            updateAll();
+        };
+    </script>
+</body>
+</html>
